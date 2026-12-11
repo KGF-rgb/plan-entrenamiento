@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan Kettlebell Ciclo 3</title>
+<meta name="claude:search" content="Visor de un plan de hipertrofia de ocho semanas en casa con kettlebell, anillas y banda elástica, siguiendo videos de YouTube. Cada semana muestra sus sesiones con el video, las cargas y los cambios; se marcan como hechas con fecha y notas, y un cuadro dice qué sesión sigue. Parecido a una bitácora de gimnasio o un programa de entrenamiento por semanas, sin fechas fijas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EDEFF2; --surface:#FFFFFF; --surface-2:#E2E6EB; --ink:#1B1F24; --ink-2:#4D555E; --line:#C7CDD4;
+  --accent:#1E4E9B; --accent-ink:#FFFFFF; --accent-soft:#D9E4F5;
+  --kb12:#3C7DC4; --kb16:#E1B300; --kb24:#2B8A4A; --kbbw:#8A929B; --band:#B4467A;
+  --deload:#7457A6; --hiit:#D8731B; --warn:#C43127; --ok:#1E4E9B;
+  --display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141618; --surface:#1D2023; --surface-2:#262A2E; --ink:#ECEEF0; --ink-2:#A3AAB2; --line:#363B41;
+    --accent:#7FA8E6; --accent-ink:#0E1A2E; --accent-soft:#25344D;
+    --kb12:#6FA6E0; --kb16:#E7C22E; --kb24:#4AA96A; --kbbw:#6F7780; --band:#D277A3;
+    --deload:#A793D6; --hiit:#EA934C; --warn:#E25A50; --ok:#7FA8E6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1D2023; --surface-2:#262A2E; --ink:#ECEEF0; --ink-2:#A3AAB2; --line:#363B41;
+  --accent:#7FA8E6; --accent-ink:#0E1A2E; --accent-soft:#25344D;
+  --kb12:#6FA6E0; --kb16:#E7C22E; --kb24:#4AA96A; --kbbw:#6F7780; --band:#D277A3;
+  --deload:#A793D6; --hiit:#EA934C; --warn:#E25A50; --ok:#7FA8E6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:840px;margin:0 auto;padding:0 16px 72px}
+
+header.top{padding:28px 0 12px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,64px);line-height:.95;margin:6px 0 10px;letter-spacing:.01em;text-wrap:balance}
+.sub{color:var(--ink-2);max-width:64ch;margin:0}
+.today{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line)}
+.today .lbl{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.today .lbl.now{color:var(--accent)}
+.today .what{font-size:15px}
+.today .cfg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
+input[type=date]{font-family:var(--mono);font-size:13px;padding:5px 6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.sync{font-family:var(--mono);font-size:12px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px}
+.xfer{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.xfer[hidden]{display:none}
+.xfer textarea{width:100%;font-family:var(--mono);font-size:12px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.xfer-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xfer-btns button{font-size:13px;padding:5px 12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.xfer-btns button.sec{background:none;color:var(--accent)}
+
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;border-bottom:1px solid var(--line);margin-top:8px}
+nav.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+section.view{display:none;padding-top:18px}
+section.view.active{display:block}
+
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:6px}
+.weeks button{border:1px solid var(--line);background:var(--surface);padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+.weeks button .n{font-family:var(--display);font-weight:800;font-size:22px}
+.weeks button .k{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--ink-2)}
+.weeks button.deload .k{color:var(--deload)}
+.weeks button.cur{box-shadow:inset 0 0 0 2px var(--accent)}
+.weeks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.weeks button[aria-pressed="true"] .k{color:var(--accent-ink)}
+.blocks-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
+.blocks-legend div{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:center;border-top:1px solid var(--line);padding-top:4px}
+
+.weekhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 6px}
+.weekhead h2{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;margin:0}
+.weekhead .kind{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.weekhead .kind.carga{color:var(--accent)}
+.weekhead .kind.descarga{color:var(--deload)}
+.weekfocus{margin:0 0 4px;font-size:17px}
+.weekrir{margin:0 0 6px;color:var(--ink-2);font-size:14px;font-family:var(--mono)}
+.weeknote{margin:0 0 18px;font-size:14px;color:var(--ink-2)}
+.weekaviso{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--warn);background:var(--surface);font-size:15px}
+.weekaviso b{color:var(--warn)}
+
+.session{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);margin-bottom:18px}
+.session.hiit{border-top-color:var(--hiit)}
+.session.deload{border-top-color:var(--deload)}
+.session.opt{border-top-style:dashed}
+.s-head{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:end;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.s-day{font-family:var(--display);font-weight:800;font-size:32px;line-height:.9;text-transform:uppercase;letter-spacing:.02em}
+.s-day small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.02em;font-weight:500;color:var(--ink-2);margin-top:4px;text-transform:none}
+.s-type{font-family:var(--display);font-weight:700;font-size:24px;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
+.session.hiit .s-type{color:var(--hiit)}
+.s-type span{display:block;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);margin-top:4px}
+.s-total{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.s-total b{display:block;font-size:19px;color:var(--ink);font-weight:500}
+.s-body{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:100px 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:4px}
+.row .v{min-width:0}
+.row .v p{margin:0 0 6px}
+.row .v p:last-child{margin-bottom:0}
+.row .v ul{margin:0 0 8px;padding-left:18px}
+.row .v ul:last-child{margin-bottom:0}
+.row .v li{margin:0 0 4px}
+.grp{font-weight:700;font-size:14px;margin:0 0 2px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:10px;margin:0 0 8px;align-items:baseline}
+.steps .t{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.vid{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);font-weight:700}
+.vid:hover{text-decoration:underline}
+.vid svg{width:13px;height:13px;fill:currentColor;flex:none}
+.vid .c{font-family:var(--mono);font-weight:500;font-size:11px;background:var(--accent-soft);padding:1px 5px;color:var(--ink)}
+.loads{display:flex;flex-wrap:wrap;gap:6px 12px}
+.load{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px;font-weight:500;padding:1px 6px 1px 4px;border:1px solid var(--line);background:var(--surface-2)}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dep{border-left:3px solid var(--accent);padding-left:12px}
+.dep b{color:var(--accent)}
+.logrow{display:grid;grid-template-columns:auto auto 1fr;gap:10px 14px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--line);background:var(--surface-2)}
+.done{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;user-select:none}
+.done input{width:20px;height:20px;accent-color:var(--ok);margin:0;cursor:pointer}
+.session.is-done .s-head{background:var(--accent-soft)}
+.notes{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.notes::placeholder{color:var(--ink-2)}
+
+.prose{max-width:68ch}
+.prose h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margin:26px 0 8px;letter-spacing:.02em}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 10px}
+.prose ul,.prose ol{margin:0 0 10px;padding-left:20px}
+.prose li{margin:0 0 4px}
+.tablewrap{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sem{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0 12px}
+.sem b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;color:#fff;align-self:start;white-space:nowrap}
+.sem b.v{background:var(--kb24)} .sem b.a{background:var(--kb16);color:#221C00} .sem b.r{background:var(--warn)}
+@media (max-width:640px){
+  .s-head{grid-template-columns:auto 1fr}
+  .s-total{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .s-total b{font-size:16px}
+  .row{grid-template-columns:1fr;gap:2px}
+  .weeks{grid-template-columns:repeat(4,1fr)}
+  .logrow{grid-template-columns:auto 1fr}
+  .logrow .notes{grid-column:1/-1}
+  .blocks-legend{display:none}
+  nav.tabs button{font-size:17px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .weeks button,nav.tabs button{transition:background-color .15s,color .15s}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Ciclo 3 · hipertrofia · 8 semanas sin fechas fijas</div>
+    <h1>Plan Kettlebell Ciclo 3</h1>
+    <p class="sub">Hipertrofia con tempo lento y descarga preventiva del codo izquierdo. Días sugeridos: domingo largo al mediodía, miércoles a las 4:30, jueves opcional y viernes al mediodía. Si un día se cae, la sesión espera: la semana termina cuando haces sus tres sesiones. Cada sesión dice qué video sigues, con qué pesa, qué cambias y por qué.</p>
+    <div class="today">
+      <div class="lbl" id="today-lbl">Hoy</div>
+      <div class="what" id="today-what">Calculando</div>
+      <div class="cfg">
+        <span class="sync" id="sync">Registro guardado en este navegador</span>
+        <button type="button" class="linkbtn" id="xfer-toggle" aria-expanded="false" aria-controls="xfer">Exportar o importar registro</button>
+      </div>
+      <div class="xfer" id="xfer" hidden>
+        <textarea id="xfer-text" rows="3" aria-label="Registro en texto" placeholder="Copiar lleva el registro al portapapeles; en el otro dispositivo, pégalo aquí y pulsa Cargar."></textarea>
+        <div class="xfer-btns">
+          <button type="button" id="xfer-copy">Copiar</button>
+          <button type="button" class="sec" id="xfer-load">Cargar</button>
+          <span class="sync" id="xfer-msg"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" data-view="plan">Plan</button>
+    <button role="tab" aria-selected="false" data-view="reglas">Reglas</button>
+    <button role="tab" aria-selected="false" data-view="videos">Videos</button>
+  </nav>
+
+  <section class="view active" id="view-plan" role="tabpanel">
+    <div class="weeks" id="weeks" role="group" aria-label="Semana"></div>
+    <div class="blocks-legend"><div>Bloque 1 · semanas 1 a 4</div><div>Bloque 2 · semanas 5 a 8</div></div>
+    <div id="week"></div>
+  </section>
+
+  <section class="view" id="view-reglas" role="tabpanel">
+    <div class="prose">
+      <h2>Qué cambia respecto al ciclo 2</h2>
+      <p>El objetivo es ganar músculo descargando la cara externa del codo izquierdo, que dio una molestia leve. Se baja la velocidad y el pico de carga de los brazos y se sube el tiempo bajo tensión. La descarga es solo para el brazo: saltos, HIIT y pierna pesada siguen permitidos.</p>
+      <ul>
+        <li>Fuera los gestos balísticos de brazo: clean, clean and press y snatch.</li>
+        <li>Fuera los bloques sin video del ciclo 2. Las anillas entran con follow-along de TRX y de anillas.</li>
+        <li>Entran videos de otros canales: Tom Peto (anillas), Caroline Girvan y TIFF x DAN (piernas), y HIIT de pie de Nobadaddiction y Oliver Sjostrom.</li>
+      </ul>
+
+      <h2>Método</h2>
+      <ol>
+        <li><b>Tempo 3-1-1</b> en todo ejercicio de fuerza: 3 s bajando, 1 s de pausa en la posición estirada, 1 s subiendo. En 40 s salen 7 u 8 repeticiones, no 15. El video marca el tiempo, no el ritmo.</li>
+        <li><b>Cargas</b>: tren superior con 12 y 16 kg, banda y peso corporal. Pierna con 24 kg y 2x24 kg.</li>
+        <li><b>Esfuerzo</b>: rondas 2 y 3 terminan a 1 o 2 repeticiones del fallo. Fallo solo en la última ronda de pierna, pecho y hombro; nunca en ejercicios de agarre.</li>
+        <li><b>Progresión sin subir kilos</b>: primero más repeticiones al mismo tempo, luego pausa de 2 s en el estiramiento, luego un ángulo más exigente en anillas, y al final más carga.</li>
+        <li><b>Volumen</b>: 10 a 14 series semanales por grupo; espalda y brazos algo más, sobre todo el domingo.</li>
+      </ol>
+
+      <h2>Codo izquierdo, cara externa</h2>
+      <p>La cara externa del codo corresponde a los extensores de la muñeca, que trabajan en todo agarre. Lo que más los carga es el agarre fuerte y sostenido, sobre todo con la palma hacia abajo, y recibir la pesa en el clean.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Se quita</th><th>Se cambia por</th></tr></thead>
+        <tbody>
+          <tr><td>Clean, clean and press, snatch</td><td>Peso muerto a dos manos o goblet squat</td></tr>
+          <tr><td>Dominadas lastradas</td><td>Remo en anillas hasta la semana 4; desde la 5, dominada asistida con agarre neutro si el codo está en cero</td></tr>
+          <tr><td>Curl martillo</td><td>Curl con palmas arriba</td></tr>
+          <tr><td>Remo alto o remo al mentón con palmas abajo</td><td>Palmas neutras, o elevación lateral con banda</td></tr>
+          <tr><td>Flexión con la mano sobre el asa de la pesa</td><td>Flexión en el piso o en anillas</td></tr>
+          <tr><td>Pesa colgando de la mano izquierda (maleta, rumano a una mano)</td><td>Goblet, rack, o la pesa a dos manos</td></tr>
+        </tbody>
+      </table></div>
+      <div class="sem">
+        <b class="v">0 a 3 de 10</b><div>Molestia durante el ejercicio que desaparece antes de 24 horas: se sigue.</div>
+        <b class="a">Más de 3</b><div>Ese ejercicio sale esa semana; se hace la alternativa de la tabla o se baja a 12 kg.</div>
+        <b class="r">Consulta</b><div>Si a las 3 o 4 semanas sigue igual o peor, o aparece dolor nocturno: deportólogo. Esto es una descarga preventiva, no un diagnóstico.</div>
+      </div>
+      <p>Las anillas ayudan: giran libremente y dejan que la muñeca busque su posición, a diferencia de un asa fija.</p>
+
+      <h2>Canilla golpeada</h2>
+      <p>Golpe directo en la canilla con herida abierta, ya en cicatrización. Caminas y haces sentadillas sin dolor; solo duele al tocar. Mientras haya costra o dolor al tocar:</p>
+      <ul>
+        <li>Herida cubierta al entrenar y limpia y seca después: el sudor y el roce la vuelven a abrir.</li>
+        <li>Todo lo que va en cuatro apoyos o de rodillas (gato-vaca, bird dog, rollout, plancha sobre rodillas), con una toalla doblada debajo de la canilla, sin apoyar la costra.</li>
+        <li>Antes de cada HIIT, diez saltos en un pie sobre esa pierna. Si duele en el punto del golpe, ese día los saltos se cambian por marcha rápida o rodillas altas sin despegar.</li>
+        <li>Consulta si la herida se pone roja, caliente o con pus, si aparece fiebre, si el dolor al tocar el hueso no va bajando semana a semana o si saltar empieza a doler: un golpe directo en la tibia puede dejar una contusión del hueso que se ve con radiografía.</li>
+      </ul>
+
+      <h2>Semana tipo</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Día sugerido</th><th>Sesión</th><th>Duración</th></tr></thead>
+        <tbody>
+          <tr><td>Domingo 12:00</td><td>Torso completo en anillas, brazos y HIIT</td><td class="mono">72 a 90 min</td></tr>
+          <tr><td>Lunes</td><td>Bicicleta al trabajo, ritmo de conversación</td><td class="mono">trayecto</td></tr>
+          <tr><td>Miércoles 4:30</td><td>Empuje con kettlebell a tempo y tracción corta en anillas</td><td class="mono">45 a 55 min</td></tr>
+          <tr><td>Jueves 4:30</td><td>Opcional: hombro con banda y core. Se decide el mismo día</td><td class="mono">25 a 32 min</td></tr>
+          <tr><td>Viernes 12:00</td><td>Piernas</td><td class="mono">43 a 48 min</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Protocolo de las 4:30</h2>
+      <ul>
+        <li>Tres minutos sin video antes de darle play: 60 s de marcha con brazos, 10 gato-vaca, 10 bisagras de cadera tocando la pared con el glúteo, 10 círculos de brazos hacia atrás, 5 sentadillas lentas.</li>
+        <li>Primera ronda siempre liviana, aunque la sesión pida 16 kg.</li>
+        <li>Para entrenar a las 4:30 hay que dormir siete horas: cama a las 21:30 el martes y el miércoles.</li>
+      </ul>
+
+      <h2>Altura de las anillas</h2>
+      <p>Las anillas no bajan cerca del piso, así que todo ejercicio con los pies dentro de las correas se cambia: flexión con pies suspendidos por flexión en el piso, burpee con un pie en la correa por burpee normal. Para remo, press de pecho y curl, las anillas a la altura de la cintura; la dificultad se ajusta con la posición de los pies, como explican Alex y Tom. Para el video de Tom Peto: bloque 1 a la altura del bolsillo y bloque 2 donde las alcances sentado en el piso. Si no bajan al bolsillo, flexión en el piso.</p>
+
+      <h2>Medición</h2>
+      <p>Antes de la sesión larga de la semana 1, y al terminar la semana 8, en la mañana y con un día sin entrenar antes: peso en ayunas, perímetro de ambos brazos relajados, de pecho y de muslo derecho a media altura, y dos fotos con la misma luz. Luego dos series de referencia a tempo 3-1-1: flexiones en el piso al máximo, y remo en anillas al máximo con los talones en una marca fija del piso. Todo se anota en la casilla de la sesión.</p>
+
+      <h2>Comida y sueño</h2>
+      <ul>
+        <li>Proteína de 1,6 a 2,2 g por kilo de peso al día, en tres o cuatro tomas.</li>
+        <li>Los días de entreno, de 200 a 300 kcal por encima del mantenimiento. Sin superávit el plan no produce masa.</li>
+        <li>Siete horas de sueño.</li>
+      </ul>
+
+      <h2>Si un día no se puede</h2>
+      <p>El plan no tiene fechas. Los días de la semana tipo son la sugerencia; si uno se cae por trabajo, familia o salud, la sesión queda pendiente y la haces en el siguiente hueco. La semana termina cuando haces sus tres sesiones, tarde lo que tarde, y el jueves opcional no la frena. Navidad, Año Nuevo y los viajes se manejan igual.</p>
+      <ul>
+        <li>Nunca dos sesiones el mismo día, ni más de cuatro en siete días: lo atrasado no se recupera apretando.</li>
+        <li>Entre las dos sesiones de tren superior (la larga y la de empuje), al menos un día de por medio, por el codo. Las piernas van cualquier día.</li>
+        <li>Si la sesión larga cae en un día corto, haz solo las anillas y deja los brazos y el HIIT de esa semana.</li>
+        <li>Si pasan más de diez días sin entrenar, la primera sesión de vuelta va a 4 repeticiones en reserva.</li>
+      </ul>
+
+      <h2>Cómo usar el visor</h2>
+      <p>Marca cada sesión como hecha: la fecha se pone sola con el día de hoy y la puedes corregir. Anota cargas, repeticiones y cómo respondió el codo. El cuadro de arriba dice en qué semana vas y qué sesión sigue, según el día y lo que ya hiciste. El registro se guarda en el navegador de cada dispositivo; para pasarlo de uno a otro usa Exportar o importar registro.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-videos" role="tabpanel">
+    <div class="prose">
+      <h2>Videos del ciclo</h2>
+      <p>Todos verificados: transcripción o descripción leída el 2026-11-17. Los que no tienen voz muestran los ejercicios en pantalla; su lista sale de la descripción del video.</p>
+      <div class="tablewrap"><table id="videos-table">
+        <thead><tr><th>Video</th><th>Canal</th><th>Dur.</th><th>Papel en el plan</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <h2>Alternativas</h2>
+      <p>Sirven si quieres cambiar algo. Ninguna exige correas bajas ni gesto balístico de brazo.</p>
+      <ul>
+        <li>Torso en TRX: <a href="https://youtu.be/bs5UcLyKSBo" target="_blank" rel="noopener">FDMX Fitness, 25 min</a>. Válido, narración traducida.</li>
+        <li>Piernas: <a href="https://youtu.be/g4_muCNsPdk" target="_blank" rel="noopener">Caroline Girvan, IRON 39 min</a> (casi todo zancadas), <a href="https://youtu.be/wg3FIcByhrs" target="_blank" rel="noopener">Caroline Girvan, 36 min sin repetir</a> (pide pared y bloque), <a href="https://youtu.be/fJCzZqWIf2U" target="_blank" rel="noopener">DANIELPT, 33 min</a> (sin el good morning con la pesa en la nuca).</li>
+        <li>Hombro con banda: <a href="https://youtu.be/P4ioREKCyz0" target="_blank" rel="noopener">Tom Peto, 20 min</a> (curl martillo por curl supino).</li>
+        <li>HIIT: <a href="https://youtu.be/M-9L53RPj3w" target="_blank" rel="noopener">TIFF x DAN, tren inferior y abdomen 37 min</a>, pesado para el domingo después de la pierna del viernes.</li>
+      </ul>
+      <p>Descartados, con la razón de cada uno, en el archivo catalogo_videos_ciclo3.md de la carpeta Entrenamiento.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============================ VIDEOS ============================ */
+const V = {
+  tPush:{id:'LFawJbMAop0',t:'TRX empuje 20 min',c:'Alex Crockford',d:'21:34',rol:'Domingo, semanas 1, 3, 4, 6 y 8. Pecho, hombro y tríceps con peso corporal.'},
+  tPull:{id:'5Ai0qnSgchA',t:'TRX tirón 20 min',c:'Alex Crockford',d:'19:46',rol:'Domingo, semanas 1, 3, 4, 6 y 8; miércoles de la semana 2.'},
+  tArms:{id:'2ZLKMjUdAZs',t:'TRX brazos 10 min',c:'Alex Crockford',d:'11:54',rol:'Domingo, volumen extra de bíceps y tríceps.'},
+  tBB:{id:'982tt4P6mZk',t:'TRX espalda y bíceps 9 min',c:'Alex Crockford',d:'11:30',rol:'Miércoles, tracción corta después del empuje.'},
+  tHiit:{id:'2jWUPj9xOv8',t:'TRX cardio HIIT 20 min',c:'Alex Crockford',d:'22:44',rol:'HIIT del domingo, semana 3.'},
+  rPeto:{id:'482-mqSOR9U',t:'Anillas 30 min para principiantes',c:'Tom Peto Training',d:'29:10',rol:'Domingo, semanas 2, 5 y 7. El único con tracción vertical.'},
+  k16:{id:'aofuJm_K8go',t:'Pecho, hombros y tríceps 35 min',c:'Alex Crockford',d:'33:41',rol:'Miércoles, semanas 1 y 5.'},
+  k02:{id:'fUOEdGmgy98',t:'Pecho con una kettlebell',c:'Alex Crockford',d:'25:02',rol:'Miércoles, semanas 2 y 6.'},
+  k13:{id:'VYYCOTK-sMA',t:'Hombros y abdomen 35 min',c:'Alex Crockford',d:'34:36',rol:'Miércoles, semanas 3 y 7.'},
+  k04:{id:'rE-FrKcKxJQ',t:'Tren superior 30 min',c:'Alex Crockford',d:'32:31',rol:'Miércoles de las descargas, con 12 kg.'},
+  k17:{id:'lVj0SH9HGGA',t:'Hombros 10 min',c:'Alex Crockford',d:'11:10',rol:'Jueves opcional, semanas 2 y 6, con 12 kg.'},
+  bShoul:{id:'P74mi8LWgdk',t:'Hombros con banda 17 min',c:'Alex Crockford',d:'18:51',rol:'Jueves opcional, semanas 1, 3, 5 y 7.'},
+  cLow:{id:'2hvMGrWT2rE',t:'Zona lumbar 10 min',c:'Alex Crockford',d:'10:17',rol:'Jueves opcional, semanas 1, 3, 5 y 7.'},
+  cAbs:{id:'8E4e2njNO0A',t:'Abdominales 10 min',c:'Alex Crockford',d:'10:41',rol:'Jueves opcional de las semanas 2 y 6, y viernes de las semanas 1 y 7.'},
+  k21:{id:'qPctcOSWapk',t:'Piernas 35 min',c:'Alex Crockford',d:'32:31',rol:'Viernes, semanas 1 y 7. Su calentamiento de 3 min va antes de Girvan y TIFF x DAN.'},
+  lGirv:{id:'SCxNnWW2zB8',t:'IRON piernas 30 min, día 1',c:'Caroline Girvan',d:'41:48',rol:'Viernes, semanas 2 y 5.'},
+  lTiff:{id:'e39eoxw9KkM',t:'Tren inferior 40 min, día 1',c:'TIFF x DAN',d:'40:27',rol:'Viernes, semanas 3 y 6.'},
+  lGirv20:{id:'ZZI__bqlBkQ',t:'Piernas con mancuernas 20 min',c:'Caroline Girvan',d:'26:24',rol:'Viernes de las descargas, con 16 kg.'},
+  k22:{id:'U8VvjkYPkcI',t:'HIIT cuerpo completo 35 min',c:'Alex Crockford',d:'33:27',rol:'HIIT del domingo, semanas 1 y 6, sin cleans.'},
+  hNoba:{id:'nbP7m0S0Ato',t:'Cardio HIIT de pie 30 min',c:'Nobadaddiction',d:'30:46',rol:'HIIT del domingo, semanas 2 y 7.'},
+  hOli:{id:'mGQ_8OWow_A',t:'HIIT de pie 30 min',c:'Oliver Sjostrom',d:'35:39',rol:'HIIT del domingo, semana 5.'}
+};
+
+/* ============================ BLOQUES ============================ */
+const B = {
+  pre:{steps:[{t:'3 min',what:'Precalentamiento sin video: 60 s de marcha con brazos, 10 gato-vaca, 10 bisagras de cadera tocando la pared con el glúteo, 10 círculos de brazos hacia atrás, 5 sentadillas lentas.'}]},
+  medir:{steps:[{t:'15 min',what:'Medición antes de entrenar: peso en ayunas, perímetro de ambos brazos relajados, pecho y muslo derecho, dos fotos. Luego flexiones en el piso al máximo y remo en anillas al máximo, ambos a tempo 3-1-1, con los talones en una marca fija para el remo. Anota todo abajo.'}]},
+  warm21:{steps:[{t:'3:00',v:'k21',what:'solo el calentamiento, del minuto 0:00 al 3:00. El video siguiente no trae calentamiento.'}]},
+  tPush:{steps:[{t:'21:34',v:'tPush',what:'completo: calentamiento, cuatro rondas de press de pecho, aperturas, extensión de tríceps y flexión a 40/20, estiramiento.'}],
+    cambios:['Flexión con los pies en las correas (rondas 2 a 4): flexión en el piso. Las anillas no bajan a 15 cm del piso.','Aperturas: rango corto en las dos primeras semanas; las anillas son más inestables que el TRX.','Extensión de tríceps: si la cara externa del codo pasa de 3 sobre 10, cuerpo más vertical.'],
+    dep:'Empuje con peso corporal y sin agarre de pesa: el empuje más amable con el codo de todo el plan.'},
+  tPull:{steps:[{t:'19:46',v:'tPull',what:'completo: calentamiento, tres rondas de remo, remo alto, jalón con brazo largo y curl a 40/20; remo a un brazo, dos series por lado; estiramiento.'}],
+    cambios:['Remo alto: Alex lo hace con palmas abajo; hazlo con palmas neutras dejando girar las anillas.','Remo a un brazo: con anillas es más difícil que con TRX; si el torso gira, pies más atrás.'],
+    dep:'Las anillas giran libremente y la muñeca busca su posición: eso descarga la cara externa del codo frente a un asa fija.'},
+  tArms:{steps:[{t:'11:54',v:'tArms',what:'completo: curl, curl martillo, curl al pecho, extensión sobre la cabeza, press cerrado, jalón con brazo largo; final de curl y empuje alternos e isométricos.'}],
+    cambios:['Curl martillo: curl con palmas arriba. El martillo es el que más carga la cara externa del codo.'],
+    dep:'El volumen extra de brazos que pediste, con peso corporal: se gradúa con los pies, no con kilos.'},
+  tBB:{steps:[{t:'11:30',v:'tBB',what:'completo: tres rondas de remo, curl y elevación en Y a 40/20, y combo final de 40 s.'}],
+    cambios:['Elevación en Y: hombros abajo, sin encoger el trapecio.'],
+    dep:'Nueve minutos de tracción después del empuje, con el cuerpo ya caliente.'},
+  tHiit:{steps:[{t:'22:44',v:'tHiit',what:'completo: calentamiento, tres rondas de carrera inclinado en las correas, burpee con un pie en la correa (dos intervalos), sentadilla lateral, jumping jack con correas y zancadas, estiramiento.'}],
+    cambios:['Burpee con un pie en la correa: burpee normal.','Carrera inclinado y zancadas con salto: como vienen.'],
+    dep:'HIIT casi sin carga de brazo: las correas solo sostienen el cuerpo.'},
+  rPeto:{steps:[{t:'29:10',v:'rPeto',what:'completo: calentamiento; bloque 1 con anillas a la altura del bolsillo (flexión en anillas, remo invertido, pistol asistida, rollout) por tres; pausa para subirlas; bloque 2 (dominada asistida con piernas, extensión de tríceps, curl, face pull) por tres.'}],
+    cambios:['Dominada asistida con piernas: remo en anillas con palmas neutras en la semana 2. Desde la 5, la dominada asistida con agarre neutro, lejos del fallo, solo si el codo está en cero.','Si las anillas no bajan al bolsillo: flexión en el piso y remo con los pies más adelante.','Pistol asistida: sentadilla con peso corporal si la rodilla no la disfruta, como ofrece Tom.'],
+    dep:'El único video de anillas de verdad del plan y el único con tracción vertical. Tom regula la dificultad con el ángulo del cuerpo.'},
+  k16:{steps:[{t:'33:41',v:'k16',what:'completo: calentamiento, tres rondas de ocho ejercicios (press a dos manos, press a un brazo de rodillas por lado, press de pecho a un brazo por lado, flexión alterna, extensión de tríceps, skull crusher), final de flexión cerrada y pike push-up, enfriamiento.'}],
+    cambios:['Flexión alterna sobre la pesa: flexión en el piso. Apoyar la mano en el asa carga muñeca y codo.','Press a un brazo: 16 en el derecho; en el izquierdo, 12 si el codo avisa.','Extensión de tríceps y skull crusher: 16; si la cara externa del codo pasa de 3 sobre 10, 12 kg.'],
+    dep:'El día de empuje de referencia. El press no carga la cara externa del codo; lo que la carga es estrujar el asa. Pesa firme, mano relajada.'},
+  k02:{steps:[{t:'25:02',v:'k02',what:'completo: calentamiento, cuatro minutos de flexiones, press de pecho en el piso por tres, aperturas a un brazo por dos, superserie de pullover y press con extensión por tres, final al fallo, enfriamiento.'}],
+    cambios:['Flexiones con una o dos manos sobre la pesa: en el piso, con los mismos tiempos.','Aperturas: 12 kg.','Pullover y press con extensión: 16.','Final al fallo: permitido, es pecho.'],
+    dep:'El video con más volumen de pecho. Las flexiones a tempo lento cuentan como series de hipertrofia: 3 s bajando y pausa abajo.'},
+  k13:{steps:[{t:'34:36',v:'k13',what:'completo: calentamiento, tres rondas de ocho ejercicios (press a dos manos, press a un brazo por lado, halo, elevación frontal, medio get-up por lado, elevación de piernas), final de press, plancha con toques y bicicleta, enfriamiento.'}],
+    cambios:['Halo y elevación frontal: 12 kg, sujetando la pesa por los cuernos, nunca con palmas abajo.','Press a un brazo: 16 el derecho, 12 o 16 el izquierdo según el codo.','Medio get-up: 16. Elevación de piernas: la 24 detrás de la cabeza como ancla.'],
+    dep:'Quince series de hombro: el día con más hombro del ciclo. Si el trapecio izquierdo sube en el press, baja a 12.'},
+  k04:{steps:[{t:'32:31',v:'k04',what:'completo con 12 kg: remo y curl, press a un brazo, flexión y extensión de tríceps, giro ruso y plancha con arrastre, final de 60 s y 60 s, enfriamiento.'}],
+    cambios:['Todo con 12 kg, tempo 3-1-1 y cuatro repeticiones en reserva.','Flexión sobre la pesa: en el piso. Curl: palmas arriba.'],
+    dep:'Descarga: la mitad del esfuerzo. El objetivo es llegar al bloque siguiente con el codo y los tendones frescos.'},
+  k17:{steps:[{t:'11:10',v:'k17',what:'completo con 12 kg: siete ejercicios a 30/10 por dos rondas (press a un brazo, remo al mentón, elevación frontal, halo, remo posterior inclinado, press goblet).'}],
+    cambios:['Remo al mentón: elevación lateral con banda o remo posterior con 12. El remo al mentón con palmas abajo carga codo y hombro.','Elevación frontal: sujetando la pesa por los cuernos.'],
+    dep:'Corto e intenso. La lista de ejercicios sale de la descripción del video: la transcripción solo captó música.'},
+  bShoul:{steps:[{t:'18:51',v:'bShoul',what:'completo: press con banda por tres, elevación lateral a un brazo dos por lado, elevación frontal a un brazo dos por lado, pull apart por tres, face pull por tres.'}],
+    cambios:['Necesita una banda larga, de lazo o con asas. Con una mini banda, haz el video 17 de hombros con 12 kg.','Face pull: Alex ancla la banda a una kettlebell en el piso; sirve la 24.'],
+    dep:'Hombro lateral y posterior con carga que sube al estirar la banda: mucha tensión arriba y poca en el tendón abajo.'},
+  cLow:{steps:[{t:'10:17',v:'cLow',what:'completo a 40/20: bird dog, plancha, plancha lateral por lado, extensiones lumbares, extensión con inclinación, dead bug, puente, puente caminando, hollow.'}],
+    dep:'Diez minutos de longevidad: la zona lumbar sostiene cada remo y cada bisagra del plan.'},
+  cAbs:{steps:[{t:'10:41',v:'cAbs',what:'completo: crunch, elevación de piernas, plancha y variantes en el piso, sin equipo.'}]},
+  k21:{steps:[{t:'32:31',v:'k21',what:'completo: calentamiento, tres rondas de ocho ejercicios (zancada atrás por lado, zancada lateral por lado, goblet, peso muerto, swing, crunch con pesa), final de 20 sentadillas con salto, enfriamiento.'}],
+    cambios:['Zancada atrás, ronda 3 (pesa en maleta): con la pesa en la mano derecha sí; cuando le toque a la izquierda, goblet.','Peso muerto: 2x24 o una 24 por los cuernos a dos manos.','Swing a dos manos con 24. Sentadillas con salto: como vienen.'],
+    dep:'Veintiuna series de pierna. Bajada lenta en cada zancada; la subida puede ser rápida.'},
+  lGirv:{steps:[{t:'41:48',v:'lGirv',what:'completo, sin voz: 60 s de trabajo y 30 de descanso. Sentadilla maleta, zancada estática por lado, peso muerto rumano, zancada atrás por lado, goblet con pausa, zancada lateral por lado; final de goblet a medias repeticiones y con peso corporal.'}],
+    cambios:['Sentadilla maleta (Girvan con dos mancuernas a los lados): 2x24 en rack o goblet con 24. Así la mano izquierda no sostiene peso colgando.','Zancadas: una 16 en goblet.','Peso muerto rumano: una 24 por los cuernos a dos manos; 2x24 solo si el codo está en cero.','Goblet con pausa y final: 24.','Sin voz: el nombre del ejercicio sale en pantalla y el reloj del video marca los tiempos.'],
+    dep:'Caroline Girvan entrena como se entrena la hipertrofia: rango completo, pausas y repeticiones lentas. Con 60 s y tempo 3-1-1 salen diez u once repeticiones por serie.'},
+  lTiff:{steps:[{t:'40:27',v:'lTiff',what:'completo, sin voz: 40/20. Sentadillas y repeticiones de una y media, curtsy por lado, maleta, sumo, sentadilla con talones elevados, gemelos, peso muerto rumano, zancadas adelante y atrás por lado, rumano escalonado por lado, puentes de glúteo e isquios.'}],
+    cambios:['Sentadillas y maleta: 2x24 en rack o goblet con 24.','Curtsy y zancadas: una 16 en goblet.','Sumo, rumano y rumano escalonado: una 24 a dos manos.','Talones elevados: un libro o una tabla bajo los talones.','Puentes: la 24 sobre la cadera, con una toalla.'],
+    dep:'Las repeticiones de una y media duplican el tiempo en la parte más difícil del movimiento sin subir kilos: hipertrofia con poca carga en el tendón.'},
+  lGirv20:{steps:[{t:'26:24',v:'lGirv20',what:'completo, sin voz: sentadilla alta con pausa, de una y media y escalonada, peso muerto rumano con pausa, de una y media y escalonado, final de rumano a sentadilla.'}],
+    cambios:['Descarga: una 16 a dos manos en todo, cuatro repeticiones en reserva.'],
+    dep:'Dos ejercicios con muchas variantes. En descarga, técnica y rango, no esfuerzo.'},
+  k22:{steps:[{t:'33:27',v:'k22',what:'completo: calentamiento, tres rondas de ocho ejercicios (swing, sprint en el sitio, clean por lado, jumping jacks, thruster a un brazo por lado, burpee), final de kick-throughs y sprint, enfriamiento.'}],
+    cambios:['Clean (dos intervalos): peso muerto con la 24 a dos manos o goblet squat con 16. El clean es el gesto que más golpea el codo.','Thruster a un brazo: 16 con el derecho, 12 con el izquierdo.','Swing a dos manos con 16 en la semana 1 y con 24 en la 6.','Sprint, jacks y burpees: como vienen.'],
+    dep:'El trabajo cardiovascular fuerte de la semana. Con reloj: picos de 155 a 170 lpm y bajar de 130 en el minuto de descanso entre rondas.'},
+  hNoba:{steps:[{t:'30:46',v:'hNoba',what:'completo, sin voz: HIIT de pie, 45 s de trabajo y 15 de descanso, sin equipo.'}],
+    cambios:['Sin cambios: todo de pie, sin apoyo de manos.'],
+    dep:'Treinta minutos de cardio sin ninguna carga en el brazo.'},
+  hOli:{steps:[{t:'35:39',v:'hOli',what:'completo, sin voz: calentamiento, HIIT de pie a 45/15 sin equipo, enfriamiento.'}],
+    cambios:['Sin cambios: todo de pie, sin apoyo de manos.'],
+    dep:'El HIIT más largo del ciclo; con calentamiento y enfriamiento propios.'}
+};
+
+/* ============================ SEMANAS ============================ */
+const L = (n,kg)=>[n,kg];
+/* dow es el día sugerido (0 domingo) y forma la clave del registro; CIERRE no es un día de la semana */
+const DOM=0, MIE=3, JUE=4, VIE=5, CIERRE=9;
+function S(o){return o;}
+const domTRX = (n,brazos,hiit,hiitKey)=>S({day:'Domingo',dow:DOM,time:'12:00',type:'Torso, brazos y HIIT',sub:'anillas con Alex, y HIIT al cierre',hiit:true,
+  blocks:(n===1?['medir']:[]).concat(['tPush','tPull']).concat(brazos?['tArms']:[]).concat([hiitKey]),
+  loads:[L('Anillas','BW'),L(hiitKey==='k22'?'Swing':'HIIT',hiitKey==='k22'?(n===6?'24':'16'):'BW')].concat(hiitKey==='k22'?[L('Thruster derecho','16'),L('Thruster izquierdo','12')]:[])});
+const domPeto = (hiitKey)=>S({day:'Domingo',dow:DOM,time:'12:00',type:'Anillas, brazos y HIIT',sub:'anillas con Tom Peto, brazos con Alex',hiit:true,
+  blocks:['rPeto','tArms',hiitKey],loads:[L('Anillas','BW'),L('HIIT','BW')]});
+const mie = (k,trx,loads)=>S({day:'Miércoles',dow:MIE,time:'4:30',type:'Empuje y tracción',sub:'kettlebell a tempo y anillas',blocks:['pre',k,trx],loads});
+const jueBanda = ()=>S({day:'Jueves',dow:JUE,time:'4:30',type:'Hombro y core',sub:'opcional: hombro con banda y zona lumbar',opt:true,blocks:['pre','bShoul','cLow'],loads:[L('Banda','banda')]});
+const jue17 = ()=>S({day:'Jueves',dow:JUE,time:'4:30',type:'Hombro y abdomen',sub:'opcional: hombro con 12 kg y abdomen',opt:true,blocks:['pre','k17','cAbs'],loads:[L('Hombro','12')]});
+const vie = (blocks,loads,sub)=>S({day:'Viernes',dow:VIE,time:'12:00',type:'Piernas',sub,blocks,loads});
+
+const loads16 = [L('Press a dos manos','16'),L('Press a un brazo','16'),L('Press izquierdo si avisa','12'),L('Press de pecho','16'),L('Tríceps','16'),L('Anillas','BW')];
+const loads02 = (pecho)=>[L('Press de pecho',pecho),L('Aperturas','12'),L('Pullover','16'),L('Flexiones','BW'),L('Anillas','BW')];
+const loads13 = [L('Press','16'),L('Halo y frontal','12'),L('Get-up','16'),L('Ancla','24'),L('Anillas','BW')];
+const loads21 = [L('Goblet','24'),L('Zancadas','16'),L('Peso muerto','2x24'),L('Swing','24')];
+const loadsGirv = [L('Sentadilla','2x24'),L('Rumano','24'),L('Zancadas','16')];
+const loadsTiff = [L('Sentadilla','2x24'),L('Sumo y rumano','24'),L('Zancadas','16'),L('Puente','24')];
+
+const WEEKS = [
+  {n:1,kind:'carga',focus:'Aprender el tempo 3-1-1 y los videos nuevos, de vuelta después de estar enfermo. Medición de base antes de la sesión larga.',rir:'3 a 4 repeticiones en reserva',
+   aviso:'Mientras haya costra o dolor al tocar: herida cubierta, toalla doblada bajo la canilla en todo lo que va en cuatro apoyos o de rodillas, y antes del HIIT diez saltos en un pie sobre esa pierna; si duele en el golpe, saltos por marcha rápida. Detalle en Reglas.',
+   sessions:[domTRX(1,false,true,'k22'), mie('k16','tBB',loads16), jueBanda(), vie(['k21','cAbs'],loads21,'Alex y abdomen')],
+   prog:{0:'Medición antes de entrenar. Sin brazos extra esta semana: la medición ocupa ese tiempo. Vienes de estar enfermo: el HIIT a ritmo moderado, sin buscar los picos de 170.',3:'Primera vez con el tempo lento: cuenta en voz baja tres segundos en cada bajada.',4:'Si la sesión de empuje dejó el codo por encima de 3 sobre 10, hoy no se entrena.',5:'Abdomen al final, con lo que quede.'}},
+  {n:2,kind:'carga',focus:'Mismas cargas, más repeticiones al mismo tempo.',rir:'2 repeticiones en reserva',
+   aviso:'Si la costra ya cayó y al tocar no duele, sin restricciones. Si no, igual que en la semana 1; el rollout de Tom Peto va de rodillas, con la toalla debajo.',
+   sessions:[domPeto('hNoba'), mie('k02','tPull',loads02('16')), jue17(), vie(['warm21','lGirv'],loadsGirv,'Caroline Girvan')],
+   prog:{0:'Primera vez con Tom Peto. La dominada asistida del bloque 2 se cambia por remo en anillas.',3:'Cuenta las flexiones del primer minuto: en la semana 6 se repite el video.',4:'Jueves corto: 25 min.',5:'Primera vez con Girvan: aprende el reloj de 60/30 con cargas moderadas.'}},
+  {n:3,kind:'carga',focus:'Pausa de 2 s en la posición estirada.',rir:'1 repetición en reserva',
+   sessions:[domTRX(3,true,true,'tHiit'), mie('k13','tBB',loads13), jueBanda(), vie(['warm21','lTiff'],loadsTiff,'TIFF x DAN')],
+   prog:{0:'Misma sesión que la semana 1 más los brazos. Pausa de 2 s abajo en cada press y cada remo.',3:'El día de más hombro: vigila el trapecio izquierdo.',4:'Si la sesión de empuje cargó el hombro, solo la zona lumbar.',5:'Primera vez con TIFF x DAN: las repeticiones de una y media son lentas a propósito.'}},
+  {n:4,kind:'descarga',focus:'Descarga: videos cortos, 12 y 16 kg, sin fallo.',rir:'4 repeticiones en reserva',
+   sessions:[S({day:'Domingo',dow:DOM,time:'12:00',type:'Torso',sub:'anillas con Alex, sin HIIT',deload:true,blocks:['tPush','tPull'],loads:[L('Anillas','BW')]}),
+             S({day:'Miércoles',dow:MIE,time:'4:30',type:'Tren superior',sub:'descarga con 12 kg',deload:true,blocks:['pre','k04'],loads:[L('Todo','12')]}),
+             S({day:'Viernes',dow:VIE,time:'12:00',type:'Piernas',sub:'descarga con Caroline Girvan',deload:true,blocks:['warm21','lGirv20'],loads:[L('Todo','16')]})],
+   prog:{0:'Anillas con los pies más adelante que en la semana 3.',3:'Mitad del esfuerzo. Esta semana no hay sesión opcional.',5:'Una 16 a dos manos en todo, sin fallo.'}},
+  {n:5,kind:'carga',focus:'Vuelve la dominada asistida con agarre neutro, si el codo está en cero.',rir:'2 repeticiones en reserva',
+   sessions:[domPeto('hOli'), mie('k16','tBB',loads16), jueBanda(), vie(['warm21','lGirv'],loadsGirv,'Caroline Girvan')],
+   prog:{0:'Dominada asistida en el bloque 2 de Tom, con agarre neutro. Si el codo no está en cero, remo como en la semana 2.',3:'Mismo video que la semana 1: compara repeticiones por intervalo.',4:'Mismos videos que la semana 1: compara con lo que anotaste.',5:'Mismo video que la semana 2: compara cargas y repeticiones.'}},
+  {n:6,kind:'carga',focus:'Ángulo más exigente en anillas y más carga en pierna.',rir:'1 a 2 repeticiones en reserva',
+   sessions:[domTRX(6,true,true,'k22'), mie('k02','tBB',loads02('24')), jue17(), vie(['warm21','lTiff'],loadsTiff,'TIFF x DAN')],
+   prog:{0:'Pies medio paso más cerca del anclaje en todos los ejercicios de anillas. Swing con 24.',3:'Press de pecho con 24 si el codo está en cero; si no, 16.',4:'Mismos videos que la semana 2.',5:'Sentadilla en rack con 2x24 en todo lo que lo permita.'}},
+  {n:7,kind:'carga',focus:'Una ronda extra en un ejercicio por grupo.',rir:'0 a 1 en aislamiento; nunca fallo en agarre',
+   sessions:[domPeto('hNoba'), mie('k13','tBB',loads13), jueBanda(), vie(['k21','cAbs'],[L('Goblet','24'),L('Zancadas','24'),L('Peso muerto','2x24'),L('Swing','24')],'Alex y abdomen')],
+   prog:{0:'Ronda extra: repite una vez el bloque 1 de Tom antes de subir las anillas.',3:'Ronda extra en el press a dos manos (repite el intervalo durante el enfriamiento).',4:'Última sesión de banda: compara con la semana 1.',5:'Mismo video que la semana 1, ahora con zancadas con 24 en goblet. Sentadillas con salto al fallo.'}},
+  {n:8,kind:'descarga',focus:'Descarga y medición final.',rir:'4 repeticiones en reserva; la medición, al máximo',
+   sessions:[S({day:'Domingo',dow:DOM,time:'12:00',type:'Torso',sub:'anillas con Alex, sin HIIT',deload:true,blocks:['tPush','tPull'],loads:[L('Anillas','BW')]}),
+             S({day:'Miércoles',dow:MIE,time:'4:30',type:'Tren superior',sub:'descarga con 12 kg',deload:true,blocks:['pre','k04'],loads:[L('Todo','12')]}),
+             S({day:'Viernes',dow:VIE,time:'12:00',type:'Piernas',sub:'descarga con Caroline Girvan',deload:true,blocks:['warm21','lGirv20'],loads:[L('Todo','16')]}),
+             S({day:'Cierre',dow:CIERRE,time:'en la mañana',type:'Medición final',sub:'después de las otras tres sesiones',cierre:true,blocks:['medir'],loads:[L('Remo y flexiones','BW')]})],
+   prog:{0:'Fácil: al cerrar la semana se mide.',3:'Mitad del esfuerzo.',5:'Una 16 a dos manos en todo, sin fallo.',9:'Con un día sin entrenar antes, en ayunas y en las mismas condiciones que la semana 1. Con esos números se diseña el ciclo 4.'}}
+];
+
+/* ============================ ESTADO ============================ */
+/* Desde el 2026-12-11 el visor vive en GitHub Pages: sitio nuevo, sin registro previo; lo del artifact se pasa con Exportar e importar */
+const LS_KEY='kb-plan-c3';
+/* El registro de la versión con fechas traía startDate: se ignora, el plan ya no depende del calendario */
+let state={log:{}};
+try{const raw=localStorage.getItem(LS_KEY); if(raw){const p=JSON.parse(raw); if(p&&p.log&&typeof p.log==='object') state.log=p.log;}}catch(e){}
+const syncEl=document.getElementById('sync');
+function guardarLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state)); syncEl.textContent='Registro guardado en este navegador';}catch(e){syncEl.textContent='Este navegador no permite guardar: exporta el registro antes de cerrar';}}
+function claveSesion(w,s){return 'w'+w+'-'+s.dow;}
+const RE_FECHA=/^\d{4}-\d{2}-\d{2}$/;
+function fusionarEntrada(id,d){
+  if(!d||typeof d!=='object') return false;
+  const cur=state.log[id];
+  if(!cur||(d.updatedAt||0)>(cur.updatedAt||0)){state.log[id]={done:!!d.done,notes:String(d.notes||''),fecha:RE_FECHA.test(d.fecha||'')?d.fecha:'',updatedAt:d.updatedAt||0}; return true;}
+  return false;
+}
+function registro(w,s){return state.log[claveSesion(w.n,s)]||{};}
+function hecha(w,s){return !!registro(w,s).done;}
+/* La semana termina con sus sesiones obligatorias; la opcional no la frena */
+function semanaHecha(w){return w.sessions.every(s=>s.opt||hecha(w,s));}
+function semanaEnCurso(){return WEEKS.find(w=>!semanaHecha(w))||null;}
+/* La sesión larga y la de empuje cargan el codo: entre ellas, un día de por medio */
+function esSuperior(s){return s.dow===DOM||s.dow===MIE;}
+function nombreSesion(s){return s.day+' · '+s.type;}
+function ultimaHecha(){
+  let u=null;
+  WEEKS.forEach(w=>w.sessions.forEach(s=>{const r=registro(w,s); if(r.done&&RE_FECHA.test(r.fecha||'')&&(!u||r.fecha>=u.fecha)) u={w,s,fecha:r.fecha};}));
+  return u;
+}
+
+/* ---------- fechas ---------- */
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function isoDe(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function hoyISO(){return isoDe(new Date());}
+function leerFecha(s){const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]);}
+function fechaLarga(s){const d=leerFecha(s); return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()];}
+function diasEntre(a,b){return Math.round((leerFecha(b)-leerFecha(a))/86400000);}
+
+/* ============================ RENDER ============================ */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function urlVideo(k){return 'https://youtu.be/'+V[k].id;}
+function enlaceVideo(k){return '<a class="vid" href="'+urlVideo(k)+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>'+esc(V[k].t)+' <span class="c">'+esc(V[k].c)+'</span></a>';}
+const COLOR={'12':'var(--kb12)','16':'var(--kb16)','24':'var(--kb24)','2x24':'var(--kb24)','BW':'var(--kbbw)','banda':'var(--band)'};
+const ETQ={'12':'12 kg','16':'16 kg','24':'24 kg','2x24':'2x24 kg','BW':'cuerpo','banda':'banda'};
+function chip(kg){return '<span class="chip"><i style="background:'+(COLOR[kg]||'var(--kbbw)')+'"></i>'+esc(ETQ[kg]||kg)+'</span>';}
+function minutosSesion(blocks){
+  let seg=0;
+  blocks.forEach(b=>B[b].steps.forEach(st=>{const m=st.t.match(/^(\d+):(\d\d)$/); if(m) seg+=(+m[1])*60+(+m[2]); else {const n=st.t.match(/^(\d+) min$/); if(n) seg+=(+n[1])*60;}}));
+  return Math.round(seg/60);
+}
+function htmlSesion(w,s){
+  const id=claveSesion(w.n,s); const reg=state.log[id]||{done:false,notes:'',fecha:''};
+  const pasos=s.blocks.flatMap(b=>B[b].steps).map(st=>'<li><span class="t">'+esc(st.t)+'</span><span>'+(st.v?enlaceVideo(st.v)+' ':'')+esc(st.what)+'</span></li>').join('');
+  const cargas=s.loads.map(l=>'<span class="load">'+chip(l[1])+'<span>'+esc(l[0])+'</span></span>').join('');
+  const cambios=s.blocks.filter(b=>B[b].cambios).map(b=>{const k=B[b].steps.find(x=>x.v); return '<p class="grp">'+esc(k?V[k.v].t:b)+'</p><ul>'+B[b].cambios.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>';}).join('');
+  const deps=s.blocks.filter(b=>B[b].dep).map(b=>'<p class="dep"><b>'+esc(V[B[b].steps.find(x=>x.v).v].t)+'.</b> '+esc(B[b].dep)+'</p>').join('');
+  const nota=(w.prog&&w.prog[s.dow])||'';
+  const cls='session'+(s.hiit?' hiit':'')+(s.deload?' deload':'')+(s.opt?' opt':'')+(reg.done?' is-done':'');
+  const cuando=reg.done?(RE_FECHA.test(reg.fecha||'')?'hecha el '+fechaLarga(reg.fecha):'hecha'):(s.cierre?esc(s.time):'sugerido, '+esc(s.time));
+  return '<article class="'+cls+'" data-id="'+id+'">'+
+    '<div class="s-head"><div class="s-day">'+esc(s.day)+'<small>'+cuando+'</small></div>'+
+    '<div class="s-type">'+esc(s.type)+'<span>'+esc(s.sub)+'</span></div>'+
+    '<div class="s-total">total<b>'+minutosSesion(s.blocks)+' min</b></div></div>'+
+    '<div class="s-body">'+
+    '<div class="row"><div class="k">Qué haces</div><div class="v"><ol class="steps">'+pasos+'</ol></div></div>'+
+    '<div class="row"><div class="k">Cargas</div><div class="v"><div class="loads">'+cargas+'</div></div></div>'+
+    (cambios?'<div class="row"><div class="k">Cambios</div><div class="v">'+cambios+'</div></div>':'')+
+    (nota?'<div class="row"><div class="k">Esta semana</div><div class="v"><p>'+esc(nota)+'</p></div></div>':'')+
+    (deps?'<div class="row"><div class="k">Deportólogo</div><div class="v">'+deps+'</div></div>':'')+
+    '</div>'+
+    '<div class="logrow"><label class="done"><input type="checkbox" '+(reg.done?'checked':'')+' aria-label="Sesión hecha"> Hecha</label>'+
+    '<input class="fecha" type="date" value="'+esc(reg.fecha||'')+'" aria-label="Fecha en que la hiciste">'+
+    '<input class="notes" type="text" placeholder="Cargas, repeticiones, codo de 0 a 10" value="'+esc(reg.notes||'')+'" aria-label="Notas de la sesión"></div>'+
+    '</article>';
+}
+let semanaActual=1;
+function marcarSemanaElegida(){document.querySelectorAll('#weeks button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===semanaActual)));}
+function repintar(){const y=window.scrollY; pintarTiraSemanas(); pintarSemana(semanaActual); pintarHoy(); window.scrollTo(0,y);}
+function pintarSemana(n){
+  semanaActual=n; const w=WEEKS[n-1];
+  marcarSemanaElegida();
+  const nota='<p class="weeknote">Lunes en bicicleta al trabajo, ritmo de conversación.'+(w.kind==='descarga'?' Esta semana no hay sesión opcional.':'')+' Los días son sugeridos: si uno se cae, la sesión espera.</p>';
+  $('#week').innerHTML='<div class="weekhead"><h2>Semana '+n+'</h2><span class="kind '+w.kind+'">'+(n<=4?'bloque 1':'bloque 2')+' · '+w.kind+'</span></div>'+
+    '<p class="weekfocus">'+esc(w.focus)+'</p><p class="weekrir">'+esc(w.rir)+'</p>'+(w.aviso?'<p class="weekaviso"><b>Canilla.</b> '+esc(w.aviso)+'</p>':'')+nota+w.sessions.map(s=>htmlSesion(w,s)).join('');
+  $('#week').querySelectorAll('.session').forEach(art=>{
+    const id=art.dataset.id; const cb=art.querySelector('input[type=checkbox]'); const fe=art.querySelector('.fecha'); const nt=art.querySelector('.notes');
+    const guardarYRepintar=cambios=>{state.log[id]=Object.assign({done:false,notes:'',fecha:''},state.log[id]||{},cambios,{updatedAt:Date.now()}); guardarLocal(); repintar();};
+    cb.addEventListener('change',()=>guardarYRepintar(cb.checked?{done:true,fecha:fe.value||hoyISO()}:{done:false,fecha:''}));
+    fe.addEventListener('change',()=>{ if(RE_FECHA.test(fe.value)) guardarYRepintar({done:true,fecha:fe.value}); else if(!fe.value) guardarYRepintar({fecha:''}); });
+    let tmr=null;
+    nt.addEventListener('input',()=>{clearTimeout(tmr); tmr=setTimeout(()=>{state.log[id]=Object.assign({done:false,notes:'',fecha:''},state.log[id]||{},{notes:nt.value,updatedAt:Date.now()}); guardarLocal();},600);});
+  });
+}
+function pintarTiraSemanas(){
+  const enCurso=semanaEnCurso();
+  $('#weeks').innerHTML=WEEKS.map(w=>{
+    const obl=w.sessions.filter(s=>!s.opt), n=obl.filter(s=>hecha(w,s)).length;
+    const avance=semanaHecha(w)?'hecha':n+' de '+obl.length;
+    return '<button type="button" data-w="'+w.n+'" class="'+(w.kind==='descarga'?'deload':'')+(enCurso&&enCurso.n===w.n?' cur':'')+'" aria-pressed="false"><span class="n">'+w.n+'</span><span class="k">'+w.kind+'</span><span class="k">'+avance+'</span></button>';
+  }).join('');
+  $('#weeks').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{pintarSemana(+b.dataset.w); window.scrollTo({top:$('#week').offsetTop-70,behavior:'smooth'});}));
+  marcarSemanaElegida();
+}
+function pintarVideos(){
+  $('#videos-table tbody').innerHTML=Object.keys(V).map(k=>'<tr><td><a href="'+urlVideo(k)+'" target="_blank" rel="noopener">'+esc(V[k].t)+'</a></td><td>'+esc(V[k].c)+'</td><td class="mono">'+esc(V[k].d)+'</td><td>'+esc(V[k].rol)+'</td></tr>').join('');
+}
+
+/* ---------- qué sigue ---------- */
+function pintarHoy(){
+  const lbl=$('#today-lbl'), what=$('#today-what');
+  lbl.classList.remove('now');
+  const w=semanaEnCurso();
+  if(!w){lbl.textContent='Ciclo'; what.textContent='Terminaste las ocho semanas y la medición final. Exporta el registro para diseñar el ciclo 4.'; return;}
+  const hoy=hoyISO(), dow=new Date().getDay(), u=ultimaHecha();
+  const pendientes=w.sessions.filter(s=>!hecha(w,s));
+  const obligatorias=pendientes.filter(s=>!s.opt);
+  /* La medición final va de última: solo se sugiere cuando es lo único que falta */
+  let candidatas=pendientes.filter(s=>!s.cierre||obligatorias.length===1);
+  const yaHoy=!!(u&&u.fecha===hoy);
+  if(u&&diasEntre(u.fecha,hoy)===1&&esSuperior(u.s)) candidatas=candidatas.filter(s=>!esSuperior(s));
+  const sug=yaHoy?null:(candidatas.find(s=>s.dow===dow)||candidatas.find(s=>!s.opt)||null);
+  const lineas=[];
+  if(yaHoy){
+    lbl.textContent='Hoy';
+    lineas.push('<strong>Ya entrenaste: '+esc(nombreSesion(u.s))+' de la semana '+u.w.n+'.</strong> Nunca dos sesiones el mismo día.');
+  } else if(sug){
+    const esDeHoy=sug.dow===dow;
+    lbl.textContent=esDeHoy?'Hoy':'Siguiente'; lbl.classList.toggle('now',esDeHoy);
+    const vids=[...new Set(sug.blocks.flatMap(b=>B[b].steps).filter(x=>x.v).map(x=>x.v))].map(enlaceVideo).join(' · ');
+    const corta=(sug.dow===DOM&&sug.hiit&&dow!==DOM)?' Si hoy no tienes hora y media, solo las anillas.':'';
+    lineas.push('<strong>Semana '+w.n+' · '+esc(nombreSesion(sug))+(sug.opt?' (opcional)':'')+' · '+minutosSesion(sug.blocks)+' min</strong>'+corta+(vids?'<br>'+vids:''));
+  } else {
+    lbl.textContent='Hoy';
+    lineas.push('<strong>Ayer hiciste tren superior: hoy descanso del brazo.</strong> Si quieres moverte, bicicleta suave.');
+  }
+  const faltan=obligatorias.filter(s=>s!==sug).map(s=>esc(nombreSesion(s)));
+  const opcionales=pendientes.filter(s=>s.opt&&s!==sug).map(s=>esc(nombreSesion(s)));
+  if(faltan.length||opcionales.length) lineas.push('Faltan en la semana '+w.n+': '+(faltan.length?faltan.join(', '):'nada obligatorio')+(opcionales.length?'; opcional: '+opcionales.join(', '):'')+'.');
+  if(u&&!yaHoy){
+    const d=diasEntre(u.fecha,hoy);
+    lineas.push('Última sesión: '+fechaLarga(u.fecha)+', '+esc(nombreSesion(u.s))+' de la semana '+u.w.n+'.'+(d>10?' Llevas '+d+' días sin entrenar: la siguiente va a 4 repeticiones en reserva.':''));
+  }
+  what.innerHTML=lineas.join('<br>')+' <a href="#" data-go="'+w.n+'">Ver semana '+w.n+'</a>';
+  what.querySelector('[data-go]').addEventListener('click',e=>{e.preventDefault(); mostrarVista('plan'); pintarSemana(w.n); window.scrollTo({top:$('#week').offsetTop-70,behavior:'smooth'});});
+}
+
+/* ---------- navegación y registro ---------- */
+function mostrarVista(nombre){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===nombre)));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+nombre));
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>mostrarVista(b.dataset.view)));
+(function(){
+  const tg=$('#xfer-toggle'), caja=$('#xfer'), ta=$('#xfer-text'), msg=$('#xfer-msg');
+  const texto=()=>JSON.stringify({ciclo:3,formato:2,log:state.log});
+  tg.addEventListener('click',()=>{const abrir=caja.hidden; caja.hidden=!abrir; tg.setAttribute('aria-expanded',String(abrir)); if(abrir){ta.value=texto(); msg.textContent='';}});
+  $('#xfer-copy').addEventListener('click',()=>{
+    ta.value=texto(); ta.select();
+    const ok=()=>{msg.textContent='Copiado. En el otro dispositivo, pégalo aquí y pulsa Cargar.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,()=>{msg.textContent='No se pudo copiar solo: selecciona el texto y cópialo a mano.';});}
+    else{msg.textContent='Selecciona el texto y cópialo a mano.';}
+  });
+  $('#xfer-load').addEventListener('click',()=>{
+    let p; try{p=JSON.parse(ta.value);}catch(e){msg.textContent='Ese texto no es un registro: pega exactamente lo que copiaste.'; return;}
+    if(!p||!p.log||typeof p.log!=='object'){msg.textContent='Ese texto no es un registro: pega exactamente lo que copiaste.'; return;}
+    let n=0; Object.keys(p.log).forEach(id=>{if(fusionarEntrada(id,p.log[id])) n++;});
+    guardarLocal(); repintar();
+    msg.textContent='Cargado: '+n+(n===1?' sesión actualizada.':' sesiones actualizadas.')+' Se conserva la versión más reciente de cada una.';
+  });
+})();
+
+pintarVideos();
+semanaActual=(semanaEnCurso()||WEEKS[WEEKS.length-1]).n;
+pintarTiraSemanas(); pintarSemana(semanaActual); pintarHoy();
+</script>
+</body>
+</html>
