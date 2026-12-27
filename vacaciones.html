@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan de vacaciones con anillas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EDEFF2; --surface:#FFFFFF; --surface-2:#E2E6EB; --ink:#1B1F24; --ink-2:#4D555E; --line:#C7CDD4;
+  --accent:#1E4E9B; --accent-ink:#FFFFFF; --accent-soft:#D9E4F5; --run:#D8731B; --ok:#1E4E9B;
+  --display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141618; --surface:#1D2023; --surface-2:#262A2E; --ink:#ECEEF0; --ink-2:#A3AAB2; --line:#363B41;
+    --accent:#7FA8E6; --accent-ink:#0E1A2E; --accent-soft:#25344D; --run:#EA934C; --ok:#7FA8E6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1D2023; --surface-2:#262A2E; --ink:#ECEEF0; --ink-2:#A3AAB2; --line:#363B41;
+  --accent:#7FA8E6; --accent-ink:#0E1A2E; --accent-soft:#25344D; --run:#EA934C; --ok:#7FA8E6;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:840px;margin:0 auto;padding:0 16px 72px}
+header.top{padding:28px 0 12px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,8vw,60px);line-height:.95;margin:6px 0 10px;text-wrap:balance}
+.sub{color:var(--ink-2);max-width:64ch;margin:0}
+.today{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line)}
+.today .lbl{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.today .lbl.now{color:var(--accent)}
+.today .what{font-size:15px}
+.sync{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
+h2.week{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;margin:26px 0 4px}
+.weeknote{margin:0 0 16px;font-size:15px;color:var(--ink-2)}
+.session{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);margin-bottom:18px}
+.session.trote{border-top-color:var(--run)}
+.s-head{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:end;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.s-type{font-family:var(--display);font-weight:800;font-size:28px;line-height:.95;text-transform:uppercase;letter-spacing:.02em}
+.session.trote .s-type{color:var(--run)}
+.s-type span{display:block;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);margin-top:5px}
+.s-total{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.s-total b{display:block;font-size:19px;color:var(--ink);font-weight:500}
+.s-body{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:100px 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:4px}
+.row .v p{margin:0}
+.row .v ul{margin:0;padding-left:18px}
+.row .v li{margin:0 0 4px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:10px;margin:0 0 8px;align-items:baseline}
+.steps .t{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.vid{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);font-weight:700}
+.vid:hover{text-decoration:underline}
+.vid svg{width:13px;height:13px;fill:currentColor;flex:none}
+.vid .c{font-family:var(--mono);font-weight:500;font-size:11px;background:var(--accent-soft);padding:1px 5px;color:var(--ink)}
+.dep{border-left:3px solid var(--accent);padding-left:12px}
+.logrow{display:grid;grid-template-columns:auto auto 1fr;gap:10px 14px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--line);background:var(--surface-2)}
+.done{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;user-select:none;min-height:44px}
+.done input{width:22px;height:22px;accent-color:var(--ok);margin:0;cursor:pointer}
+.session.is-done .s-head{background:var(--accent-soft)}
+input[type=date]{font-family:var(--mono);font-size:16px;padding:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.notes{width:100%;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.notes::placeholder{color:var(--ink-2)}
+.prose{max-width:68ch}
+.prose h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margin:30px 0 8px}
+.prose h3{font-size:17px;margin:18px 0 4px}
+.prose p{margin:0 0 10px}
+.prose ul{margin:0 0 10px;padding-left:20px}
+.prose li{margin:0 0 4px}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:2px}
+  .logrow{grid-template-columns:auto 1fr}
+  .logrow .notes{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5z"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Pausa activa del ciclo 3 · dos semanas · anillas y trote</div>
+    <h1>Plan de vacaciones con anillas</h1>
+    <p class="sub">Dos semanas lejos de las pesas, con las anillas colgadas de un árbol y trote en la playa. Cada semana tiene dos sesiones de anillas con video y dos de trote, en el orden que quieras. La meta es mantener lo ganado y volver a la semana 2 del ciclo 3 sin haber perdido nada.</p>
+    <div class="today">
+      <div class="lbl" id="hoy-lbl">Hoy</div>
+      <div class="what" id="hoy-que">Calculando</div>
+      <div class="sync" id="sync">Registro guardado en este navegador</div>
+    </div>
+  </header>
+
+  <main id="semanas"></main>
+
+  <section class="prose">
+    <h2>Reglas de las vacaciones</h2>
+    <h3>Cómo se usa</h3>
+    <p>Días sugeridos: lunes anillas, martes trote, jueves anillas, sábado trote. Si un día no se puede, haces la siguiente sesión cuando puedas. Lo que no alcances a hacer no se recupera: son vacaciones.</p>
+    <ul>
+      <li>Una sesión por día.</li>
+      <li>Nunca anillas dos días seguidos, por el codo y por la recuperación. El trote sí puede ir al día siguiente de las anillas.</li>
+      <li>Tempo 3-1-1 en todo lo de fuerza (3 s bajando, 1 s de pausa, 1 s subiendo), menos los saltos. Sin pesas, el tiempo bajo tensión es lo que mantiene el músculo.</li>
+    </ul>
+    <h3>Calor</h3>
+    <ul>
+      <li>Entrena antes de las 7:00 o después de las 17:00, y las anillas a la sombra.</li>
+      <li>Agua antes y después de cada sesión. Para el trote, gorra y bloqueador.</li>
+      <li>En el calor húmedo el pulso sube aunque vayas al mismo ritmo. En el trote manda el pulso o la conversación, no el ritmo: si se sube, baja el ritmo o camina un minuto.</li>
+    </ul>
+    <h3>Trote</h3>
+    <ul>
+      <li>En la arena dura y húmeda de la orilla o en la calle. Nunca en arena suelta: carga el Aquiles y el gemelo, y el Aquiles izquierdo tiene historia.</li>
+      <li>Con tenis, no descalzo.</li>
+      <li>La orilla tiene inclinación: ve y vuelve por la misma franja para que las dos piernas la compensen.</li>
+    </ul>
+    <h3>Anclaje en un árbol</h3>
+    <ul>
+      <li>Rama viva, gruesa y sin grietas. Un trapo entre la correa y la corteza, para no cortarla ni gastar la correa.</li>
+      <li>Antes del primer ejercicio, cuélgate con todo el peso con los pies cerca del piso y revisa que nada ceda.</li>
+      <li>Para piernas y core las correas van a unos 30 cm del piso; para torso, a la altura de la cintura.</li>
+      <li>Si la señal es floja, carga el video con wifi antes de salir al árbol.</li>
+    </ul>
+    <h3>Codo izquierdo</h3>
+    <p>Las reglas del ciclo siguen: molestia de hasta 3 sobre 10 que desaparece antes de 24 horas, se sigue; más de 3, ese ejercicio sale y se hace la alternativa que dice la sesión.</p>
+    <h3>Comida</h3>
+    <p>Proteína como en la casa, de 1,6 a 2,2 g por kilo de peso al día. En vacaciones se pierde más por la comida que por el entreno.</p>
+    <h3>Al volver</h3>
+    <p>Retomas la semana 2 del ciclo 3 donde la dejaste, en el <a href="./">visor del ciclo 3</a>. La primera sesión con pesas va a 4 repeticiones en reserva, porque la pierna pasa dos semanas sin carga.</p>
+  </section>
+</div>
+
+<script>
+{
+/* ============================ VIDEOS ============================ */
+const V = {
+  tPush:{id:'LFawJbMAop0',t:'TRX empuje 20 min',c:'Alex Crockford'},
+  tPull:{id:'5Ai0qnSgchA',t:'TRX tirón 20 min',c:'Alex Crockford'},
+  tLegs:{id:'0HSCYiwZliw',t:'TRX piernas 20 min',c:'Alex Crockford'},
+  tCore:{id:'fvdcjqvkRbM',t:'TRX core 20 min',c:'Alex Crockford'},
+  rPeto:{id:'482-mqSOR9U',t:'Anillas 30 min para principiantes',c:'Tom Peto Training'},
+  tArms:{id:'2ZLKMjUdAZs',t:'TRX brazos 10 min',c:'Alex Crockford'}
+};
+
+/* ============================ SESIONES ============================ */
+const pasoPush={t:'21:34',v:'tPush',what:'completo: calentamiento, cuatro rondas de press de pecho, aperturas, extensión de tríceps y flexión a 40/20, estiramiento.'};
+const pasoPull={t:'19:46',v:'tPull',what:'completo: calentamiento, tres rondas de remo, remo alto, jalón con brazo largo y curl a 40/20; remo a un brazo, dos series por lado; estiramiento.'};
+const pasoLegs={t:'20:24',v:'tLegs',what:'completo: calentamiento con zancada y brazos arriba; tres rondas de sentadilla o sentadilla con salto, patinador y zancada lateral a 40/20; sentadilla búlgara con el pie de atrás en la correa, 40 s por pierna, tres rondas; zancada atrás con rodilla al pecho y salto, una por pierna; estiramiento.'};
+const pasoCore={t:'21:52',v:'tCore',what:'completo: gato-vaca y bird dog; tres rondas de crunch suspendido, crunch oblicuo, plancha lateral por lado, pike y rotación de brazos de pie, a 40/20; postura del niño y cobra.'};
+const reglasCore=['Core con los pies en las correas a unos 30 cm del piso. Quédate en antebrazos las tres rondas: en las manos se carga la muñeca y el codo.','Rotación de brazos: agarre suave y anillas giradas a neutro, no con las palmas abajo.','Saltos y patinador con aterrizaje suave sobre toda la planta, por el Aquiles izquierdo.'];
+const trote=(min,extra)=>[{t:'5 min',what:'caminata rápida y círculos de tobillo y cadera.'}].concat(extra||[{t:min+' min',what:'trote continuo en tu umbral aeróbico: puedes hablar en frases completas.'}]).concat([{t:'5 min',what:'caminata y estiramiento de gemelo y sóleo, 30 s por lado.'}]);
+
+const SEMANAS=[
+  {n:1,nota:'Semana de entrada al calor: torso con Alex, y piernas y core con los dos videos que en la casa no sirven porque las anillas no bajan.',
+   sesiones:[
+    {id:'v1-a1',tipo:'anillas',titulo:'Torso',sub:'empuje y tirón en anillas con Alex',pasos:[pasoPush,pasoPull],
+     cambios:['Aquí las anillas bajan: la flexión con los pies en las correas va como la hace Alex. Si el codo izquierdo pasa de 3 sobre 10, flexión en el piso.','Remo alto con las palmas neutras, dejando girar las anillas.','Aperturas con rango corto: las anillas son más inestables que el TRX.'],
+     dep:'El torso de la semana en 41 minutos. Con dos sesiones de anillas a la semana, esta mantiene pecho, espalda y brazos.'},
+    {id:'v1-t1',tipo:'trote',titulo:'Trote',sub:'30 min suaves para entrar al calor',pasos:trote(30),
+     cambios:['Primera salida con este calor: si el pulso pasa de tu umbral, baja el ritmo o camina un minuto.'],
+     dep:'El cuerpo tarda de una a dos semanas en acostumbrarse al calor húmedo. Esta sesión es para eso, no para rendir.'},
+    {id:'v1-a2',tipo:'anillas',titulo:'Piernas y core',sub:'con las correas bajas',pasos:[pasoLegs,pasoCore],
+     cambios:['Sin pesas, la pierna se mantiene con tiempo bajo tensión: sentadilla y búlgara a 3 s bajando, con pausa abajo. La primera ronda de sentadilla, sin salto.'].concat(reglasCore),
+     dep:'La búlgara con el pie en la correa es lo que más carga el muslo sin pesas. Hazla lenta.'},
+    {id:'v1-t2',tipo:'trote',titulo:'Trote',sub:'40 min en tu umbral',pasos:trote(40),
+     cambios:['Si la primera salida se sintió pesada por el calor, quédate en 30 min.'],
+     dep:'El trote largo de la semana. En la orilla, ve y vuelve por la misma franja.'}
+   ]},
+  {n:2,nota:'Semana con Tom Peto para la tracción alta y la pierna a una sola, y repetición de piernas y core para comparar.',
+   sesiones:[
+    {id:'v2-a3',tipo:'anillas',titulo:'Cuerpo completo',sub:'anillas con Tom Peto y brazos con Alex',pasos:[
+      {t:'29:10',v:'rPeto',what:'completo: bloque 1 con las anillas a la altura del bolsillo (flexión en anillas, remo invertido, pistol asistida, rollout) por 3; bloque 2 con las anillas al alcance sentado (dominada asistida con piernas, extensión de tríceps, curl, face pull) por 3.'},
+      {t:'11:54',v:'tArms',what:'completo: curl, curl martillo, curl al pecho, extensión sobre la cabeza, press cerrado, jalón con brazo largo; final de curl y empuje alternos e isométricos.'}],
+     cambios:['Dominada asistida del bloque 2: remo en anillas. Vas en la semana 2 del ciclo, y la dominada vuelve en la 5 si el codo está en cero.','Curl martillo: curl con las palmas arriba.','Pistol asistida: baja hasta donde controles, apoyado en las anillas.'],
+     dep:'Tom Peto trae la tracción más completa y la sentadilla a una pierna, que sin pesas es lo que más carga el muslo.'},
+    {id:'v2-t3',tipo:'trote',titulo:'Trote con aceleraciones',sub:'umbral y seis aceleraciones cortas',pasos:trote(0,[
+      {t:'25 min',what:'trote continuo en tu umbral aeróbico.'},
+      {t:'8 min',what:'6 aceleraciones de 20 s, de suave a rápido sin llegar a esprintar, con 1 min de trote suave entre una y otra. En arena dura o calle, nunca en arena suelta.'}]),
+     cambios:['Si algo molesta en el Aquiles o la canilla, las aceleraciones salen y queda el trote continuo.'],
+     dep:'Las aceleraciones mantienen la zancada y el pulso alto que en la casa da el HIIT, sin el cansancio de una sesión de intervalos.'},
+    {id:'v2-a4',tipo:'anillas',titulo:'Piernas y core',sub:'mismos videos que la semana 1',pasos:[pasoLegs,pasoCore],
+     cambios:['Compara con lo que anotaste en la semana 1.','Progresión: pausa de 2 s abajo en sentadilla y búlgara, y sentadilla con salto desde la primera ronda.'].concat(reglasCore),
+     dep:'Repetir el video deja ver si mantuviste o mejoraste. Más repeticiones al mismo tempo es la señal buena.'},
+    {id:'v2-t4',tipo:'trote',titulo:'Trote',sub:'40 min en tu umbral',pasos:trote(40),
+     cambios:['Ya con una semana de calor encima, el mismo pulso debería salir a un ritmo un poco mejor que en la semana 1.'],
+     dep:'Último trote de las vacaciones. Al volver, el lunes sigue siendo de bicicleta al trabajo.'}
+   ]}
+];
+
+/* ============================ ESTADO ============================ */
+const LS_KEY='kb-vacaciones-c3';
+const RE_FECHA=/^\d{4}-\d{2}-\d{2}$/;
+let log={};
+try{const raw=localStorage.getItem(LS_KEY); if(raw){const p=JSON.parse(raw); if(p&&typeof p==='object') log=p;}}catch(e){}
+const syncEl=document.getElementById('sync');
+function guardar(){try{localStorage.setItem(LS_KEY,JSON.stringify(log)); syncEl.textContent='Registro guardado en este navegador';}catch(e){syncEl.textContent='Este navegador no permite guardar: anota a mano lo que hagas';}}
+const hecha=s=>!!(log[s.id]&&log[s.id].done);
+
+/* ---------- fechas ---------- */
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const isoDe=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoyISO=()=>isoDe(new Date());
+const leerFecha=s=>{const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]);};
+const fechaLarga=s=>{const d=leerFecha(s); return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()];};
+const diasEntre=(a,b)=>Math.round((leerFecha(b)-leerFecha(a))/86400000);
+
+/* ============================ RENDER ============================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enlace=k=>'<a class="vid" href="https://youtu.be/'+V[k].id+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>'+esc(V[k].t)+' <span class="c">'+esc(V[k].c)+'</span></a>';
+const minutos=s=>Math.round(s.pasos.reduce((a,p)=>{const m=p.t.match(/^(\d+):(\d\d)$/); if(m) return a+(+m[1])*60+(+m[2]); const n=p.t.match(/^(\d+) min$/); return a+(n?(+n[1])*60:0);},0)/60);
+const nombre=s=>s.titulo+' ('+s.sub+')';
+
+function htmlSesion(s){
+  const r=log[s.id]||{};
+  const cuando=r.done?(RE_FECHA.test(r.fecha||'')?'hecha el '+fechaLarga(r.fecha):'hecha'):(s.tipo==='trote'?'trote':'anillas');
+  return '<article class="session '+s.tipo+(r.done?' is-done':'')+'" data-id="'+s.id+'">'+
+    '<div class="s-head"><div class="s-type">'+esc(s.titulo)+'<span>'+esc(s.sub)+' · '+cuando+'</span></div><div class="s-total">total<b>'+minutos(s)+' min</b></div></div>'+
+    '<div class="s-body">'+
+    '<div class="row"><div class="k">Qué haces</div><div class="v"><ol class="steps">'+s.pasos.map(p=>'<li><span class="t">'+esc(p.t)+'</span><span>'+(p.v?enlace(p.v)+' ':'')+esc(p.what)+'</span></li>').join('')+'</ol></div></div>'+
+    '<div class="row"><div class="k">Cambios</div><div class="v"><ul>'+s.cambios.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></div></div>'+
+    '<div class="row"><div class="k">Deportólogo</div><div class="v"><p class="dep">'+esc(s.dep)+'</p></div></div>'+
+    '</div>'+
+    '<div class="logrow"><label class="done"><input type="checkbox" '+(r.done?'checked':'')+' aria-label="Sesión hecha"> Hecha</label>'+
+    '<input class="fecha" type="date" value="'+esc(r.fecha||'')+'" aria-label="Fecha en que la hiciste">'+
+    '<input class="notes" type="text" placeholder="Repeticiones, pulso, codo de 0 a 10" value="'+esc(r.notes||'')+'" aria-label="Notas de la sesión"></div>'+
+    '</article>';
+}
+
+function pintar(){
+  const y=window.scrollY;
+  $('#semanas').innerHTML=SEMANAS.map(w=>'<h2 class="week">Semana '+w.n+' de vacaciones</h2><p class="weeknote">'+esc(w.nota)+'</p>'+w.sesiones.map(htmlSesion).join('')).join('');
+  document.querySelectorAll('.session').forEach(art=>{
+    const id=art.dataset.id, cb=art.querySelector('input[type=checkbox]'), fe=art.querySelector('.fecha'), nt=art.querySelector('.notes');
+    const cambiar=c=>{log[id]=Object.assign({done:false,notes:'',fecha:''},log[id]||{},c,{updatedAt:Date.now()}); guardar(); pintar();};
+    cb.addEventListener('change',()=>cambiar(cb.checked?{done:true,fecha:fe.value||hoyISO()}:{done:false,fecha:''}));
+    fe.addEventListener('change',()=>{if(RE_FECHA.test(fe.value)) cambiar({done:true,fecha:fe.value}); else if(!fe.value) cambiar({fecha:''});});
+    let tmr=null;
+    nt.addEventListener('input',()=>{clearTimeout(tmr); tmr=setTimeout(()=>{log[id]=Object.assign({done:false,notes:'',fecha:''},log[id]||{},{notes:nt.value,updatedAt:Date.now()}); guardar();},600);});
+  });
+  pintarHoy();
+  window.scrollTo(0,y);
+}
+
+/* Qué sigue: la primera semana con algo pendiente; nunca anillas el día después de anillas */
+function pintarHoy(){
+  const lbl=$('#hoy-lbl'), que=$('#hoy-que'); lbl.classList.remove('now');
+  const w=SEMANAS.find(x=>x.sesiones.some(s=>!hecha(s)));
+  if(!w){lbl.textContent='Listo'; que.innerHTML='Terminaste las vacaciones. Al volver retomas la semana 2 del <a href="./">ciclo 3</a>, con la primera sesión de pesas a 4 repeticiones en reserva.'; return;}
+  const hoy=hoyISO();
+  let u=null; SEMANAS.forEach(x=>x.sesiones.forEach(s=>{const r=log[s.id]; if(r&&r.done&&RE_FECHA.test(r.fecha||'')&&(!u||r.fecha>=u.fecha)) u={s,fecha:r.fecha};}));
+  const pendientes=w.sesiones.filter(s=>!hecha(s));
+  const lineas=[];
+  if(u&&u.fecha===hoy){
+    lbl.textContent='Hoy';
+    lineas.push('<strong>Ya entrenaste: '+esc(nombre(u.s))+'.</strong> Una sesión por día.');
+  } else {
+    const ayerAnillas=u&&diasEntre(u.fecha,hoy)===1&&u.s.tipo==='anillas';
+    const sug=ayerAnillas?pendientes.find(s=>s.tipo==='trote'):pendientes[0];
+    if(sug){
+      lbl.textContent='Hoy'; lbl.classList.add('now');
+      const vids=sug.pasos.filter(p=>p.v).map(p=>enlace(p.v)).join(' · ');
+      lineas.push('<strong>Semana '+w.n+' · '+esc(nombre(sug))+' · '+minutos(sug)+' min</strong>'+(vids?'<br>'+vids:''));
+    } else {
+      lbl.textContent='Hoy';
+      lineas.push('<strong>Ayer fueron anillas y esta semana ya no queda trote: hoy descanso.</strong>');
+    }
+    lineas.push('Faltan en la semana '+w.n+': '+pendientes.filter(s=>s!==sug).map(s=>esc(s.titulo)).join(', ')+'.');
+  }
+  if(u) lineas.push('Última: '+fechaLarga(u.fecha)+', '+esc(u.s.titulo)+'.');
+  que.innerHTML=lineas.join('<br>').replace('Faltan en la semana '+w.n+': .','Es la última de la semana '+w.n+'.');
+}
+
+pintar();
+}
+</script>
+</body>
+</html>

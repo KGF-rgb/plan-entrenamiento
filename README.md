@@ -6,5 +6,7 @@ tres sesiones.
 
 Página: https://kgf-rgb.github.io/plan-entrenamiento/
 
-Es un solo archivo, `index.html`, sin dependencias. El registro de sesiones se guarda en el
+Plan de vacaciones (dos semanas con anillas y trote, pausa activa del ciclo): https://kgf-rgb.github.io/plan-entrenamiento/vacaciones.html
+
+Cada página es un solo archivo HTML (`index.html`, `vacaciones.html`), sin dependencias. El registro de sesiones se guarda en el
 navegador de cada dispositivo; para pasarlo de uno a otro está Exportar o importar registro.
