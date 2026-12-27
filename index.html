@@ -84,9 +84,6 @@ section.view.active{display:block}
 .weekfocus{margin:0 0 4px;font-size:17px}
 .weekrir{margin:0 0 6px;color:var(--ink-2);font-size:14px;font-family:var(--mono)}
 .weeknote{margin:0 0 18px;font-size:14px;color:var(--ink-2)}
-.weekaviso{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--warn);background:var(--surface);font-size:15px}
-.weekaviso b{color:var(--warn)}
-
 .session{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);margin-bottom:18px}
 .session.hiit{border-top-color:var(--hiit)}
 .session.deload{border-top-color:var(--deload)}
@@ -238,15 +235,6 @@ td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums
         <b class="r">Consulta</b><div>Si a las 3 o 4 semanas sigue igual o peor, o aparece dolor nocturno: deportólogo. Esto es una descarga preventiva, no un diagnóstico.</div>
       </div>
       <p>Las anillas ayudan: giran libremente y dejan que la muñeca busque su posición, a diferencia de un asa fija.</p>
-
-      <h2>Canilla golpeada</h2>
-      <p>Golpe directo en la canilla con herida abierta, ya en cicatrización. Caminas y haces sentadillas sin dolor; solo duele al tocar. Mientras haya costra o dolor al tocar:</p>
-      <ul>
-        <li>Herida cubierta al entrenar y limpia y seca después: el sudor y el roce la vuelven a abrir.</li>
-        <li>Todo lo que va en cuatro apoyos o de rodillas (gato-vaca, bird dog, rollout, plancha sobre rodillas), con una toalla doblada debajo de la canilla, sin apoyar la costra.</li>
-        <li>Antes de cada HIIT, diez saltos en un pie sobre esa pierna. Si duele en el punto del golpe, ese día los saltos se cambian por marcha rápida o rodillas altas sin despegar.</li>
-        <li>Consulta si la herida se pone roja, caliente o con pus, si aparece fiebre, si el dolor al tocar el hueso no va bajando semana a semana o si saltar empieza a doler: un golpe directo en la tibia puede dejar una contusión del hueso que se ve con radiografía.</li>
-      </ul>
 
       <h2>Semana tipo</h2>
       <div class="tablewrap"><table>
@@ -432,11 +420,9 @@ const loadsTiff = [L('Sentadilla','2x24'),L('Sumo y rumano','24'),L('Zancadas','
 
 const WEEKS = [
   {n:1,kind:'carga',focus:'Aprender el tempo 3-1-1 y los videos nuevos, de vuelta después de estar enfermo. Medición de base antes de la sesión larga.',rir:'3 a 4 repeticiones en reserva',
-   aviso:'Mientras haya costra o dolor al tocar: herida cubierta, toalla doblada bajo la canilla en todo lo que va en cuatro apoyos o de rodillas, y antes del HIIT diez saltos en un pie sobre esa pierna; si duele en el golpe, saltos por marcha rápida. Detalle en Reglas.',
    sessions:[domTRX(1,false,true,'k22'), mie('k16','tBB',loads16), jueBanda(), vie(['k21','cAbs'],loads21,'Alex y abdomen')],
    prog:{0:'Medición antes de entrenar. Sin brazos extra esta semana: la medición ocupa ese tiempo. Vienes de estar enfermo: el HIIT a ritmo moderado, sin buscar los picos de 170.',3:'Primera vez con el tempo lento: cuenta en voz baja tres segundos en cada bajada.',4:'Si la sesión de empuje dejó el codo por encima de 3 sobre 10, hoy no se entrena.',5:'Abdomen al final, con lo que quede.'}},
   {n:2,kind:'carga',focus:'Mismas cargas, más repeticiones al mismo tempo.',rir:'2 repeticiones en reserva',
-   aviso:'Si la costra ya cayó y al tocar no duele, sin restricciones. Si no, igual que en la semana 1; el rollout de Tom Peto va de rodillas, con la toalla debajo.',
    sessions:[domPeto('hNoba'), mie('k02','tPull',loads02('16')), jue17(), vie(['warm21','lGirv'],loadsGirv,'Caroline Girvan')],
    prog:{0:'Primera vez con Tom Peto. La dominada asistida del bloque 2 se cambia por remo en anillas.',3:'Cuenta las flexiones del primer minuto: en la semana 6 se repite el video.',4:'Jueves corto: 25 min.',5:'Primera vez con Girvan: aprende el reloj de 60/30 con cargas moderadas.'}},
   {n:3,kind:'carga',focus:'Pausa de 2 s en la posición estirada.',rir:'1 repetición en reserva',
@@ -549,7 +535,7 @@ function pintarSemana(n){
   marcarSemanaElegida();
   const nota='<p class="weeknote">Lunes en bicicleta al trabajo, ritmo de conversación.'+(w.kind==='descarga'?' Esta semana no hay sesión opcional.':'')+' Los días son sugeridos: si uno se cae, la sesión espera.</p>';
   $('#week').innerHTML='<div class="weekhead"><h2>Semana '+n+'</h2><span class="kind '+w.kind+'">'+(n<=4?'bloque 1':'bloque 2')+' · '+w.kind+'</span></div>'+
-    '<p class="weekfocus">'+esc(w.focus)+'</p><p class="weekrir">'+esc(w.rir)+'</p>'+(w.aviso?'<p class="weekaviso"><b>Canilla.</b> '+esc(w.aviso)+'</p>':'')+nota+w.sessions.map(s=>htmlSesion(w,s)).join('');
+    '<p class="weekfocus">'+esc(w.focus)+'</p><p class="weekrir">'+esc(w.rir)+'</p>'+nota+w.sessions.map(s=>htmlSesion(w,s)).join('');
   $('#week').querySelectorAll('.session').forEach(art=>{
     const id=art.dataset.id; const cb=art.querySelector('input[type=checkbox]'); const fe=art.querySelector('.fecha'); const nt=art.querySelector('.notes');
     const guardarYRepintar=cambios=>{state.log[id]=Object.assign({done:false,notes:'',fecha:''},state.log[id]||{},cambios,{updatedAt:Date.now()}); guardarLocal(); repintar();};
