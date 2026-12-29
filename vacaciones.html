@@ -167,7 +167,7 @@ const notaEstira='Estiramiento: en la esfinge quédate en antebrazos, sin pasar 
 const trote=(min,extra)=>[pasoCalent].concat(extra||[{t:min+' min',what:'trote continuo entre 140 y 150 ppm, tu umbral aeróbico: puedes hablar en frases completas. Los primeros 5 min, más suave. Los últimos 3 min, caminando.'}]).concat([pasoEstira]);
 
 const SEMANAS=[
-  {n:1,nota:'Semana de entrada al calor: torso con Alex, y piernas y core con los dos videos que en la casa no sirven porque las anillas no bajan.',
+  {n:1,nota:'Semana de entrada al calor: tren superior con Alex y con Tom Peto, y dos trotes. Piernas y core pasó a la semana 2: el primer trote salió fuerte y el Aquiles agradece unos días.',
    sesiones:[
     {id:'v1-a1',tipo:'anillas',titulo:'Torso',sub:'empuje y tirón en anillas con Alex',pasos:[pasoPush,pasoPull],
      cambios:['Aquí las anillas bajan: la flexión con los pies en las correas va como la hace Alex. Si el codo izquierdo pasa de 3 sobre 10, flexión en el piso.','Remo alto con las palmas neutras, dejando girar las anillas.','Aperturas con rango corto: las anillas son más inestables que el TRX.'],
@@ -175,27 +175,27 @@ const SEMANAS=[
     {id:'v1-t1',tipo:'trote',titulo:'Trote',sub:'30 min suaves para entrar al calor',pasos:trote(30),
      cambios:['Primera salida con este calor: si el pulso pasa de 150, baja el ritmo o camina un minuto.',notaEstira],
      dep:'El cuerpo tarda de una a dos semanas en acostumbrarse al calor húmedo. Esta sesión es para eso, no para rendir.'},
-    {id:'v1-a2',tipo:'anillas',titulo:'Piernas y core',sub:'con las correas bajas',pasos:[pasoLegs,pasoCore],
-     cambios:['Sin pesas, la pierna se mantiene con tiempo bajo tensión: sentadilla y búlgara a 3 s bajando, con pausa abajo. La primera ronda de sentadilla, sin salto.'].concat(reglasCore),
-     dep:'La búlgara con el pie en la correa es lo que más carga el muslo sin pesas. Hazla lenta.'},
-    {id:'v1-t2',tipo:'trote',titulo:'Trote',sub:'40 min entre 140 y 150 ppm',pasos:trote(40),
-     cambios:['En el reloj, abre la sesión "Trote aerobico 40 min": avisa si sales del rango.','Empieza cerca de 6:30/km. Si pasas de 150, baja el ritmo o camina un minuto.','Si el Aquiles amanece rígido o duele, quédate en 30 min o corre otro día.',notaEstira],
-     dep:'El trote largo de la semana. En la orilla, ve y vuelve por la misma franja.'}
-   ]},
-  {n:2,nota:'Semana con Tom Peto para la tracción alta y la pierna a una sola, y repetición de piernas y core para comparar.',
-   sesiones:[
     {id:'v2-a3',tipo:'anillas',titulo:'Cuerpo completo',sub:'anillas con Tom Peto y brazos con Alex',pasos:[
       {t:'29:10',v:'rPeto',what:'completo: bloque 1 con las anillas a la altura del bolsillo (flexión en anillas, remo invertido, pistol asistida, rollout) por 3; bloque 2 con las anillas al alcance sentado (dominada asistida con piernas, extensión de tríceps, curl, face pull) por 3.'},
       {t:'11:54',v:'tArms',what:'completo: curl, curl martillo, curl al pecho, extensión sobre la cabeza, press cerrado, jalón con brazo largo; final de curl y empuje alternos e isométricos.'}],
      cambios:['Dominada asistida del bloque 2: remo en anillas. Vas en la semana 2 del ciclo, y la dominada vuelve en la 5 si el codo está en cero.','Curl martillo: curl con las palmas arriba.','Pistol asistida: baja hasta donde controles, apoyado en las anillas.'],
      dep:'Tom Peto trae la tracción más completa y la sentadilla a una pierna, que sin pesas es lo que más carga el muslo.'},
+    {id:'v1-t2',tipo:'trote',titulo:'Trote',sub:'40 min entre 140 y 150 ppm',pasos:trote(40),
+     cambios:['En el reloj, abre la sesión "Trote aerobico 40 min": avisa si sales del rango.','Empieza cerca de 6:30/km. Si pasas de 150, baja el ritmo o camina un minuto.','Si el Aquiles amanece rígido o duele, quédate en 30 min o corre otro día.',notaEstira],
+     dep:'El trote largo de la semana. En la orilla, ve y vuelve por la misma franja.'}
+   ]},
+  {n:2,nota:'Semana de piernas: dos veces los videos de piernas y core que en la casa no sirven porque las anillas no bajan, con un trote de por medio, y la segunda para comparar.',
+   sesiones:[
+    {id:'v1-a2',tipo:'anillas',titulo:'Piernas y core',sub:'con las correas bajas',pasos:[pasoLegs,pasoCore],
+     cambios:['Sin pesas, la pierna se mantiene con tiempo bajo tensión: sentadilla y búlgara a 3 s bajando, con pausa abajo. La primera ronda de sentadilla, sin salto.'].concat(reglasCore),
+     dep:'La búlgara con el pie en la correa es lo que más carga el muslo sin pesas. Hazla lenta.'},
     {id:'v2-t3',tipo:'trote',titulo:'Trote con aceleraciones',sub:'umbral y seis aceleraciones cortas',pasos:trote(0,[
       {t:'25 min',what:'trote continuo entre 140 y 150 ppm.'},
       {t:'8 min',what:'6 aceleraciones de 20 s, de suave a rápido sin llegar a esprintar, con 1 min de trote suave entre una y otra. En arena dura o calle, nunca en arena suelta. Termina con 3 min caminando antes de estirar.'}]),
      cambios:['Si algo molesta en el Aquiles o la canilla, las aceleraciones salen y queda el trote continuo.',notaEstira],
      dep:'Las aceleraciones mantienen la zancada y el pulso alto que en la casa da el HIIT, sin el cansancio de una sesión de intervalos.'},
-    {id:'v2-a4',tipo:'anillas',titulo:'Piernas y core',sub:'mismos videos que la semana 1',pasos:[pasoLegs,pasoCore],
-     cambios:['Compara con lo que anotaste en la semana 1.','Progresión: pausa de 2 s abajo en sentadilla y búlgara, y sentadilla con salto desde la primera ronda.'].concat(reglasCore),
+    {id:'v2-a4',tipo:'anillas',titulo:'Piernas y core',sub:'mismos videos que la vez anterior',pasos:[pasoLegs,pasoCore],
+     cambios:['Compara con lo que anotaste la vez anterior.','Progresión: pausa de 2 s abajo en sentadilla y búlgara, y sentadilla con salto desde la primera ronda.'].concat(reglasCore),
      dep:'Repetir el video deja ver si mantuviste o mejoraste. Más repeticiones al mismo tempo es la señal buena.'},
     {id:'v2-t4',tipo:'trote',titulo:'Trote',sub:'40 min entre 140 y 150 ppm',pasos:trote(40),
      cambios:['La misma sesión del reloj, "Trote aerobico 40 min".','Ya con una semana de calor encima, el mismo pulso debería salir a un ritmo un poco mejor que en la semana 1.',notaEstira],
