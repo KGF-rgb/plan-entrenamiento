@@ -126,6 +126,21 @@ section.view.active{display:block}
 .session.is-done .s-head{background:var(--accent-soft)}
 .notes{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .notes::placeholder{color:var(--ink-2)}
+.reg{border-top:1px solid var(--line)}
+.reg summary{padding:12px 16px;cursor:pointer;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.reg summary::before{content:"+";font-family:var(--mono);color:var(--accent);width:12px}
+.reg[open] summary::before{content:"-"}
+.reg summary::-webkit-details-marker{display:none}
+.reg .cuenta{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--ink-2)}
+.reg-ayuda{margin:0;padding:0 16px 8px;font-size:13px;color:var(--ink-2)}
+.reg-video{margin:0;padding:10px 16px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-top:1px solid var(--line)}
+.reg-fila{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:8px 16px}
+.reg-nombre{min-width:0;font-size:15px;line-height:1.3}
+.reg-nombre small{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:2px}
+.reg-campos{display:grid;grid-template-columns:100px 72px 92px;gap:6px}
+.reg-campos select,.reg-campos input{width:100%;height:44px;font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+.reg-campos input::placeholder{color:var(--ink-2);opacity:1}
+.reg-fila.lleno .reg-campos input{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 
 .prose{max-width:68ch}
 .prose h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margin:26px 0 8px;letter-spacing:.02em}
@@ -149,6 +164,8 @@ td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums
   .weeks{grid-template-columns:repeat(4,1fr)}
   .logrow{grid-template-columns:auto 1fr}
   .logrow .notes{grid-column:1/-1}
+  .reg-fila{grid-template-columns:1fr}
+  .reg-campos{grid-template-columns:1.2fr .9fr 1.1fr}
   .blocks-legend{display:none}
   nav.tabs button{font-size:17px}
 }
@@ -172,7 +189,18 @@ td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums
       <div class="what" id="today-what">Calculando</div>
       <div class="cfg">
         <span class="sync" id="sync">Registro guardado en este navegador</span>
+        <button type="button" class="linkbtn" id="hoja-toggle" aria-expanded="false" aria-controls="hoja">Conectar con mi hoja</button>
         <button type="button" class="linkbtn" id="xfer-toggle" aria-expanded="false" aria-controls="xfer">Exportar o importar registro</button>
+      </div>
+      <div class="xfer" id="hoja" hidden>
+        <span id="hoja-info"></span>
+        <textarea id="hoja-enlace" rows="2" aria-label="Enlace de conexión" placeholder="Pega aquí el enlace que da la hoja en Entrenamiento &gt; Conectar un teléfono."></textarea>
+        <div class="xfer-btns">
+          <button type="button" id="hoja-conectar">Conectar</button>
+          <button type="button" class="sec" id="hoja-ahora" hidden>Enviar ahora</button>
+          <button type="button" class="sec" id="hoja-quitar" hidden>Desconectar este teléfono</button>
+          <span class="sync" id="hoja-msg" role="status"></span>
+        </div>
       </div>
       <div class="xfer" id="xfer" hidden>
         <textarea id="xfer-text" rows="3" aria-label="Registro en texto" placeholder="Copiar lleva el registro al portapapeles; en el otro dispositivo, pégalo aquí y pulsa Cargar."></textarea>
@@ -278,7 +306,7 @@ td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums
       </ul>
 
       <h2>Cómo usar el visor</h2>
-      <p>Marca cada sesión como hecha: la fecha se pone sola con el día de hoy y la puedes corregir. Anota cargas, repeticiones y cómo respondió el codo. El cuadro de arriba dice en qué semana vas y qué sesión sigue, según el día y lo que ya hiciste. El registro se guarda en el navegador de cada dispositivo; para pasarlo de uno a otro usa Exportar o importar registro.</p>
+      <p>Marca cada sesión como hecha: la fecha se pone sola con el día de hoy y la puedes corregir. En Registro de fuerza anotas, por ejercicio, la carga, las repeticiones de la última ronda y cuántas te quedaban; debajo del nombre sale lo que hiciste la vez pasada. No hay que llenarlo todo: con los ejercicios principales basta. En las notas va cómo respondió el codo. El cuadro de arriba dice en qué semana vas y qué sesión sigue, según el día y lo que ya hiciste. El registro se guarda en el navegador de cada dispositivo. Si conectas la página con tu hoja, además se copia allá sola y queda igual en todos los teléfonos conectados; sin conexión espera y sale después. También puedes pasarlo a mano con Exportar o importar registro.</p>
     </div>
   </section>
 
@@ -396,6 +424,30 @@ const B = {
     dep:'El HIIT más largo del ciclo; con calentamiento y enfriamiento propios.'}
 };
 
+/* ============================ EJERCICIOS QUE SE REGISTRAN ============================ */
+/* [clave, nombre, carga sugerida]. Solo los que siguen la progresión de fuerza: ni HIIT ni abdomen. La misma
+   clave en dos videos es el mismo ejercicio; así "la vez pasada" también sirve cuando cambia el video.
+   Las claves ya guardadas no se renombran: se perdería la comparación. */
+const EJ = {
+  medir:[['flexmax','Flexiones al máximo','BW'],['remomax','Remo en anillas al máximo','BW']],
+  tPush:[['pechoanillas','Press de pecho en anillas','BW'],['aperturasanillas','Aperturas en anillas','BW'],['tricepsanillas','Extensión de tríceps en anillas','BW'],['flexion','Flexión en el piso','BW']],
+  tPull:[['remoanillas','Remo en anillas','BW'],['remoalto','Remo alto en anillas','BW'],['jalonlargo','Jalón con brazo largo','BW'],['curlanillas','Curl en anillas','BW'],['remounbrazo','Remo a un brazo, por lado','BW']],
+  tArms:[['curlanillas','Curl en anillas','BW'],['tricepscabeza','Extensión sobre la cabeza en anillas','BW'],['presscerrado','Press cerrado en anillas','BW']],
+  tBB:[['remoanillas','Remo en anillas','BW'],['curlanillas','Curl en anillas','BW'],['elevacionY','Elevación en Y','BW']],
+  rPeto:[['flexionanillas','Flexión en anillas','BW'],['remoinvertido','Remo invertido','BW'],['pistol','Pistol asistida, por lado','BW'],['dominada','Dominada asistida','BW'],['tricepsanillas','Extensión de tríceps en anillas','BW'],['curlanillas','Curl en anillas','BW'],['facepullanillas','Face pull en anillas','BW']],
+  k16:[['press2','Press a dos manos','16'],['press1d','Press a un brazo, derecho','16'],['press1i','Press a un brazo, izquierdo','16'],['pecho1','Press de pecho a un brazo, por lado','16'],['tricepskb','Extensión de tríceps','16'],['skull','Skull crusher','16'],['flexion','Flexión en el piso','BW']],
+  k02:[['pechopiso','Press de pecho en el piso','16'],['aperturaskb','Aperturas a un brazo, por lado','12'],['pullover','Pullover','16'],['pressext','Press con extensión','16'],['flexion','Flexión en el piso','BW']],
+  k13:[['press2','Press a dos manos','16'],['press1d','Press a un brazo, derecho','16'],['press1i','Press a un brazo, izquierdo','16'],['halo','Halo','12'],['frontalkb','Elevación frontal','12'],['getup','Medio get-up, por lado','16']],
+  k04:[['remocurl','Remo y curl','12'],['press1','Press a un brazo, por lado','12'],['flexiontriceps','Flexión y extensión de tríceps','12']],
+  k17:[['press1','Press a un brazo, por lado','12'],['frontalkb','Elevación frontal','12'],['halo','Halo','12'],['remoposterior','Remo posterior inclinado','12'],['pressgoblet','Press goblet','12']],
+  bShoul:[['pressbanda','Press con banda','banda'],['lateralbanda','Elevación lateral, por lado','banda'],['frontalbanda','Elevación frontal, por lado','banda'],['pullapart','Pull apart','banda'],['facepullbanda','Face pull','banda']],
+  k21:[['zancadaatras','Zancada atrás, por lado','16'],['zancadalateral','Zancada lateral, por lado','16'],['goblet','Goblet squat','24'],['pesomuerto','Peso muerto','2x24'],['swing','Swing a dos manos','24']],
+  lGirv:[['sentadilla','Sentadilla','2x24'],['zancadaestatica','Zancada estática, por lado','16'],['rumano','Peso muerto rumano','24'],['zancadaatras','Zancada atrás, por lado','16'],['gobletpausa','Goblet con pausa','24'],['zancadalateral','Zancada lateral, por lado','16']],
+  lTiff:[['sentadilla','Sentadilla','2x24'],['curtsy','Curtsy, por lado','16'],['sumo','Sumo','24'],['talones','Sentadilla con talones elevados','24'],['rumano','Peso muerto rumano','24'],['zancadas','Zancadas, por lado','16'],['puente','Puente de glúteo','24']],
+  lGirv20:[['sentadillaalta','Sentadilla alta','16'],['rumano','Peso muerto rumano','16']]
+};
+const CARGAS=['BW','banda','12','16','24','2x24'];
+
 /* ============================ SEMANAS ============================ */
 const L = (n,kg)=>[n,kg];
 /* dow es el día sugerido (0 domingo) y forma la clave del registro; CIERRE no es un día de la semana */
@@ -457,13 +509,47 @@ const LS_KEY='kb-plan-c3';
 let state={log:{}};
 try{const raw=localStorage.getItem(LS_KEY); if(raw){const p=JSON.parse(raw); if(p&&p.log&&typeof p.log==='object') state.log=p.log;}}catch(e){}
 const syncEl=document.getElementById('sync');
-function guardarLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state)); syncEl.textContent='Registro guardado en este navegador';}catch(e){syncEl.textContent='Este navegador no permite guardar: exporta el registro antes de cerrar';}}
+let guardaLocal=true;
+function guardarLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state)); guardaLocal=true;}catch(e){guardaLocal=false;} programarEnvio(); pintarSync();}
 function claveSesion(w,s){return 'w'+w+'-'+s.dow;}
 const RE_FECHA=/^\d{4}-\d{2}-\d{2}$/;
+/* series: {'k16.press2':{kg:'16',r:8,rir:2}}; rir null si no lo anotó. Lo que llega de afuera se revisa campo por campo */
+function limpiarSeries(series){
+  const limpias={};
+  if(!series||typeof series!=='object') return limpias;
+  Object.keys(series).forEach(k=>{
+    const v=series[k]; if(!v||typeof v!=='object'||!ejercicioDe(k)) return;
+    const r=Number(v.r), rir=v.rir===null||v.rir===undefined||v.rir===''?null:Number(v.rir);
+    if(!CARGAS.includes(String(v.kg))||!Number.isInteger(r)||r<1||r>300) return;
+    limpias[k]={kg:String(v.kg),r,rir:Number.isInteger(rir)&&rir>=0&&rir<=4?rir:null};
+  });
+  return limpias;
+}
+function ejercicioDe(k){
+  const p=String(k).split('.'); if(!Object.prototype.hasOwnProperty.call(EJ,p[0])) return null;
+  const e=EJ[p[0]].find(x=>x[0]===p[1]); return e?{bloque:p[0],clave:e[0],nombre:e[1],kg:e[2]}:null;
+}
+function tituloBloque(b){const paso=B[b].steps.find(x=>x.v); return paso?V[paso.v].t:'Medición';}
+/* La última vez que hizo el ejercicio en una semana anterior: primero el mismo video, que es la comparación justa */
+function vezPasada(w,bloque,clave){
+  let otra=null;
+  for(let i=WEEKS.indexOf(w)-1;i>=0;i--){
+    for(const s of WEEKS[i].sessions){
+      const series=registro(WEEKS[i],s).series||{};
+      for(const k of Object.keys(series)){
+        const e=ejercicioDe(k); if(!e||e.clave!==clave) continue;
+        const dato={n:WEEKS[i].n,bloque:e.bloque,v:series[k]};
+        if(e.bloque===bloque) return dato;
+        if(!otra) otra=dato;
+      }
+    }
+  }
+  return otra;
+}
 function fusionarEntrada(id,d){
   if(!d||typeof d!=='object') return false;
   const cur=state.log[id];
-  if(!cur||(d.updatedAt||0)>(cur.updatedAt||0)){state.log[id]={done:!!d.done,notes:String(d.notes||''),fecha:RE_FECHA.test(d.fecha||'')?d.fecha:'',updatedAt:d.updatedAt||0}; return true;}
+  if(!cur||(d.updatedAt||0)>(cur.updatedAt||0)){state.log[id]={done:!!d.done,notes:String(d.notes||''),fecha:RE_FECHA.test(d.fecha||'')?d.fecha:'',series:limpiarSeries(d.series),updatedAt:d.updatedAt||0}; return true;}
   return false;
 }
 function registro(w,s){return state.log[claveSesion(w.n,s)]||{};}
@@ -521,12 +607,54 @@ function htmlSesion(w,s){
     (cambios?'<div class="row"><div class="k">Cambios</div><div class="v">'+cambios+'</div></div>':'')+
     (nota?'<div class="row"><div class="k">Esta semana</div><div class="v"><p>'+esc(nota)+'</p></div></div>':'')+
     (deps?'<div class="row"><div class="k">Deportólogo</div><div class="v">'+deps+'</div></div>':'')+
-    '</div>'+
+    '</div>'+htmlRegistro(w,s,id,reg)+
     '<div class="logrow"><label class="done"><input type="checkbox" '+(reg.done?'checked':'')+' aria-label="Sesión hecha"> Hecha</label>'+
     '<input class="fecha" type="date" value="'+esc(reg.fecha||'')+'" aria-label="Fecha en que la hiciste">'+
-    '<input class="notes" type="text" placeholder="Cargas, repeticiones, codo de 0 a 10" value="'+esc(reg.notes||'')+'" aria-label="Notas de la sesión"></div>'+
+    '<input class="notes" type="text" placeholder="Codo de 0 a 10 y lo que quieras recordar" value="'+esc(reg.notes||'')+'" aria-label="Notas de la sesión"></div>'+
     '</article>';
 }
+const regAbiertos=new Set();
+function textoVez(d,bloque){
+  if(!d) return 'primera vez';
+  const rir=d.v.rir===null?'':', quedaban '+(d.v.rir===4?'4 o más':d.v.rir);
+  return 'semana '+d.n+': '+(d.v.kg==='BW'?'':ETQ[d.v.kg]+' x ')+d.v.r+(d.v.kg==='BW'?' rep.':'')+rir+(d.bloque===bloque?'':' (en '+tituloBloque(d.bloque)+')');
+}
+function cuentaSeries(series,s){const total=s.blocks.reduce((n,b)=>n+(EJ[b]?EJ[b].length:0),0); return Object.keys(series||{}).length+' de '+total+' anotados';}
+function htmlRegistro(w,s,id,reg){
+  const bloques=s.blocks.filter(b=>EJ[b]); if(!bloques.length) return '';
+  const series=reg.series||{};
+  return '<details class="reg"'+(regAbiertos.has(id)?' open':'')+'><summary>Registro de fuerza <span class="cuenta">'+cuentaSeries(series,s)+'</span></summary>'+
+    '<p class="reg-ayuda">Carga, repeticiones de la última ronda y cuántas te quedaban. Se guarda solo.</p>'+
+    bloques.map(b=>'<p class="reg-video">'+esc(tituloBloque(b))+'</p>'+EJ[b].map(([clave,nombre,sugerida])=>{
+      const k=b+'.'+clave, v=series[k], antes=vezPasada(w,b,clave);
+      const kg=v?v.kg:((CARGA_SEMANA[w.n]||{})[k]||sugerida);
+      return '<div class="reg-fila'+(v?' lleno':'')+'" data-k="'+k+'"><div class="reg-nombre">'+esc(nombre)+'<small>'+esc(textoVez(antes,b))+'</small></div><div class="reg-campos">'+
+        '<select class="r-kg" aria-label="Carga, '+esc(nombre)+'">'+CARGAS.map(c=>'<option value="'+c+'"'+(c===kg?' selected':'')+'>'+esc(ETQ[c])+'</option>').join('')+'</select>'+
+        '<input class="r-r" type="number" inputmode="numeric" min="1" max="300" step="1" placeholder="rep." value="'+(v?v.r:'')+'" aria-label="Repeticiones, '+esc(nombre)+'">'+
+        '<select class="r-rir" aria-label="Repeticiones que te quedaban, '+esc(nombre)+'"><option value="">quedan</option>'+[0,1,2,3,4].map(n=>'<option value="'+n+'"'+(v&&v.rir===n?' selected':'')+'>'+(n===4?'4 o más':n)+'</option>').join('')+'</select>'+
+        '</div></div>';
+    }).join('')).join('')+'</details>';
+}
+/* Se guarda sin repintar, para no quitarle el foco ni cerrar el teclado */
+function conectarRegistro(art,s){
+  const det=art.querySelector('.reg'); if(!det) return;
+  const id=art.dataset.id;
+  det.addEventListener('toggle',()=>{if(det.open) regAbiertos.add(id); else regAbiertos.delete(id);});
+  det.querySelectorAll('.reg-fila').forEach(fila=>{
+    const k=fila.dataset.k, kg=fila.querySelector('.r-kg'), r=fila.querySelector('.r-r'), rir=fila.querySelector('.r-rir');
+    const guardar=()=>{
+      const cur=state.log[id]||{}, series=Object.assign({},cur.series), previa=JSON.stringify(series[k]||null), n=Number(r.value);
+      if(Number.isInteger(n)&&n>=1&&n<=300) series[k]={kg:kg.value,r:n,rir:rir.value===''?null:Number(rir.value)}; else delete series[k];
+      fila.classList.toggle('lleno',!!series[k]);
+      if(JSON.stringify(series[k]||null)===previa) return;
+      state.log[id]=Object.assign({done:false,notes:'',fecha:''},cur,{series,updatedAt:Date.now()});
+      guardarLocal(); det.querySelector('.cuenta').textContent=cuentaSeries(series,s);
+    };
+    r.addEventListener('input',guardar); kg.addEventListener('change',guardar); rir.addEventListener('change',guardar);
+  });
+}
+/* Lo que el plan sube de carga en una semana dentro del mismo video */
+const CARGA_SEMANA={6:{'k02.pechopiso':'24'},7:{'k21.zancadaatras':'24','k21.zancadalateral':'24'}};
 let semanaActual=1;
 function marcarSemanaElegida(){document.querySelectorAll('#weeks button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===semanaActual)));}
 function repintar(){const y=window.scrollY; pintarTiraSemanas(); pintarSemana(semanaActual); pintarHoy(); window.scrollTo(0,y);}
@@ -541,6 +669,7 @@ function pintarSemana(n){
     const guardarYRepintar=cambios=>{state.log[id]=Object.assign({done:false,notes:'',fecha:''},state.log[id]||{},cambios,{updatedAt:Date.now()}); guardarLocal(); repintar();};
     cb.addEventListener('change',()=>guardarYRepintar(cb.checked?{done:true,fecha:fe.value||hoyISO()}:{done:false,fecha:''}));
     fe.addEventListener('change',()=>{ if(RE_FECHA.test(fe.value)) guardarYRepintar({done:true,fecha:fe.value}); else if(!fe.value) guardarYRepintar({fecha:''}); });
+    conectarRegistro(art,w.sessions.find(s=>claveSesion(w.n,s)===id));
     let tmr=null;
     nt.addEventListener('input',()=>{clearTimeout(tmr); tmr=setTimeout(()=>{state.log[id]=Object.assign({done:false,notes:'',fecha:''},state.log[id]||{},{notes:nt.value,updatedAt:Date.now()}); guardarLocal();},600);});
   });
@@ -606,7 +735,7 @@ function mostrarVista(nombre){
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>mostrarVista(b.dataset.view)));
 (function(){
   const tg=$('#xfer-toggle'), caja=$('#xfer'), ta=$('#xfer-text'), msg=$('#xfer-msg');
-  const texto=()=>JSON.stringify({ciclo:3,formato:2,log:state.log});
+  const texto=()=>JSON.stringify({ciclo:3,formato:3,log:state.log});
   tg.addEventListener('click',()=>{const abrir=caja.hidden; caja.hidden=!abrir; tg.setAttribute('aria-expanded',String(abrir)); if(abrir){ta.value=texto(); msg.textContent='';}});
   $('#xfer-copy').addEventListener('click',()=>{
     ta.value=texto(); ta.select();
@@ -623,9 +752,121 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('clic
   });
 })();
 
+/* ============================ HOJA PRIVADA ============================ */
+/* La página es pública y no trae ni la dirección ni la clave de ninguna hoja: se ponen al conectar y quedan en
+   este navegador. Cada envío va firmado (HMAC-SHA256 sobre ts.nonce.carga); el otro lado es puente/Codigo.gs.
+   Primero se guarda aquí: sin red, lo pendiente espera. */
+const LS_HOJA='kb-plan-hoja', CICLO=3, ESPERA_ENVIO_MS=2500, LIMITE_MS=30000, REINTENTO_MS=60000;
+/* hoja: {url, secreto, enviados:{id: updatedAt de la última versión que la hoja confirmó}} */
+let hoja=null, errorHoja='', enviando=false, otraVez=false, tmrEnvio=null;
+try{const h=JSON.parse(localStorage.getItem(LS_HOJA)||'null'); if(h&&esUrlHoja(h.url)&&h.secreto) hoja={url:h.url,secreto:h.secreto,enviados:h.enviados||{}};}catch(e){}
+function guardarHoja(){try{if(hoja) localStorage.setItem(LS_HOJA,JSON.stringify(hoja)); else localStorage.removeItem(LS_HOJA);}catch(e){}}
+function esUrlHoja(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||''));}
+const MENSAJES_HOJA={firma_invalida:'La hoja no reconoce este teléfono: conéctalo de nuevo.',sin_secreto:'La hoja desconectó los teléfonos: conéctalo de nuevo.',
+  hora_fuera_de_ventana:'La hora del teléfono está corrida más de 5 minutos.',codigo_incorrecto:'Ese enlace no sirve: pide uno nuevo en la hoja.',codigo_vencido:'El enlace venció: pide uno nuevo en la hoja.',
+  sin_codigo:'Ese enlace ya se usó o venció: pide uno nuevo en la hoja.',hoja_ocupada:'La hoja está ocupada; se intenta de nuevo.',encabezado_alterado:'Alguien cambió los títulos de la hoja: déjalos como estaban',
+  sin_red:'Sin conexión: se envía después.',sin_respuesta:'La hoja no respondió; se intenta de nuevo.'};
+function mensajeHoja(e){return (MENSAJES_HOJA[e.message]||'La hoja respondió: '+e.message+'.')+(e.campo?' ('+e.campo+')':'');}
+const hexa=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function publicarEnHoja(url,cuerpo){
+  const control=new AbortController(), reloj=setTimeout(()=>control.abort(),LIMITE_MS);
+  let datos;
+  try{
+    /* Sin encabezados propios el cuerpo va como texto plano y el navegador no pide permiso previo (CORS) */
+    const r=await fetch(url,{method:'POST',body:JSON.stringify(cuerpo),signal:control.signal});
+    if(!r.ok) throw new Error('http_'+r.status);
+    datos=await r.json();
+  }catch(e){throw /^http_/.test(e.message)?e:new Error(control.signal.aborted?'sin_respuesta':e instanceof SyntaxError?'respuesta_invalida':'sin_red');}
+  finally{clearTimeout(reloj);}
+  if(!datos||datos.ok!==true){const e=new Error((datos&&datos.error)||'respuesta_invalida'); e.campo=datos&&datos.campo; throw e;}
+  return datos;
+}
+async function pedirAHoja(h,carga){
+  const texto=JSON.stringify(carga), ts=Math.floor(Date.now()/1000), nonce=hexa(crypto.getRandomValues(new Uint8Array(16))), cod=new TextEncoder();
+  const llave=await crypto.subtle.importKey('raw',cod.encode(h.secreto),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return publicarEnHoja(h.url,{ts,nonce,carga:texto,firma:hexa(await crypto.subtle.sign('HMAC',llave,cod.encode(ts+'.'+nonce+'.'+texto)))});
+}
+const SESIONES={}; WEEKS.forEach(w=>w.sessions.forEach(s=>{SESIONES[claveSesion(w.n,s)]={w,s};}));
+function pendientesDeEnviar(){return hoja?Object.keys(state.log).filter(id=>SESIONES[id]&&(state.log[id].updatedAt||0)>(hoja.enviados[id]||0)):[];}
+function paraLaHoja(id){
+  const {w,s}=SESIONES[id], d=state.log[id], series=d.series||{};
+  return {clave:'c'+CICLO+'-'+id,ciclo:CICLO,semana:w.n,sesion:nombreSesion(s),fecha:d.fecha||'',hecha:!!d.done,
+    notas:String(d.notes||'').replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,2000),actualizado:d.updatedAt||0,
+    series:Object.keys(series).map(k=>{const e=ejercicioDe(k); return {codigo:k,video:tituloBloque(e.bloque),ejercicio:e.nombre,carga:series[k].kg,reps:series[k].r,rir:series[k].rir};})};
+}
+function deLaHoja(s){
+  const m=String(s.clave).match(/^c(\d+)-(w\d+-\d+)$/); if(!m||+m[1]!==CICLO||!SESIONES[m[2]]) return false;
+  const series={}; (s.series||[]).forEach(x=>{series[x.codigo]={kg:x.carga,r:x.reps,rir:x.rir};});
+  const nueva=fusionarEntrada(m[2],{done:s.hecha,notes:s.notas,fecha:s.fecha,series,updatedAt:s.actualizado});
+  hoja.enviados[m[2]]=Math.max(hoja.enviados[m[2]]||0,s.actualizado||0);
+  return nueva;
+}
+/* leer=true trae primero lo de otros teléfonos; gana la versión más reciente de cada sesión */
+async function sincronizar(leer){
+  if(!hoja) return;
+  if(enviando){otraVez=true; return;}
+  let reintentar=false; enviando=true; const h=hoja; clearTimeout(tmrEnvio); pintarSync();
+  try{
+    if(leer){
+      const r=await pedirAHoja(h,{accion:'leer'}); if(h!==hoja) return;
+      if(r.sesiones.map(deLaHoja).some(Boolean)){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){} if(!escribiendo()) repintar(); else pintarHoy();}
+    }
+    const ids=pendientesDeEnviar();
+    if(ids.length){
+      const lote=ids.map(paraLaHoja); await pedirAHoja(h,{accion:'guardar',sesiones:lote}); if(h!==hoja) return;
+      ids.forEach((id,i)=>{h.enviados[id]=lote[i].actualizado;});
+    }
+    errorHoja=''; guardarHoja();
+  }catch(e){errorHoja=mensajeHoja(e); reintentar=/^(sin_red|sin_respuesta|hoja_ocupada|error_interno|http_5\d\d)$/.test(e.message);}
+  finally{enviando=false; pintarSync(); if(otraVez){otraVez=false; programarEnvio();} else if(reintentar&&pendientesDeEnviar().length){clearTimeout(tmrEnvio); tmrEnvio=setTimeout(()=>sincronizar(false),REINTENTO_MS);}}
+}
+function escribiendo(){const a=document.activeElement; return !!(a&&a.closest&&a.closest('#week')&&/^(INPUT|SELECT)$/.test(a.tagName));}
+function programarEnvio(){if(!hoja) return; clearTimeout(tmrEnvio); tmrEnvio=setTimeout(()=>sincronizar(false),ESPERA_ENVIO_MS);}
+function pintarSync(){
+  const n=pendientesDeEnviar().length;
+  syncEl.textContent=!guardaLocal?'Este navegador no permite guardar: exporta el registro antes de cerrar':
+    !hoja?'Registro guardado en este navegador':
+    enviando?'Guardado aquí; enviando a tu hoja':
+    errorHoja?'Guardado aquí. '+errorHoja:
+    n?'Guardado aquí; falta enviar '+n:'Guardado aquí y en tu hoja';
+  $('#hoja-toggle').textContent=hoja?'Mi hoja':'Conectar con mi hoja';
+  $('#hoja-info').textContent=hoja?'Este teléfono está conectado con tu hoja.':'El registro se copia a una hoja de Google tuya. La página no guarda la dirección ni la clave en ningún otro lado.';
+  $('#hoja-enlace').hidden=$('#hoja-conectar').hidden=!!hoja; $('#hoja-ahora').hidden=$('#hoja-quitar').hidden=!hoja;
+}
+function leerEnlace(texto){
+  const crudo=String(texto||'').trim(), p=new URLSearchParams((crudo.includes('#')?crudo.slice(crudo.indexOf('#')+1):crudo).split(/\s/)[0]);
+  const url=(p.get('puente')||'').trim(), codigo=(p.get('codigo')||'').trim();
+  return codigo&&esUrlHoja(url)?{url,codigo}:null;
+}
+(function(){
+  const tg=$('#hoja-toggle'), caja=$('#hoja'), ta=$('#hoja-enlace'), msg=$('#hoja-msg'), bt=$('#hoja-conectar');
+  const abrir=si=>{caja.hidden=!si; tg.setAttribute('aria-expanded',String(si));};
+  tg.addEventListener('click',()=>{msg.textContent=''; abrir(caja.hidden);});
+  bt.addEventListener('click',async()=>{
+    const e=leerEnlace(ta.value); if(!e){msg.textContent='Ese no es el enlace de la hoja: cópialo completo.'; return;}
+    bt.disabled=true; msg.textContent='Conectando';
+    try{const r=await publicarEnHoja(e.url,{emparejar:e.codigo}); hoja={url:e.url,secreto:r.secreto,enviados:{}}; guardarHoja(); ta.value=''; await sincronizar(true); msg.textContent=errorHoja||'Conectado.';}
+    catch(err){msg.textContent=mensajeHoja(err);}
+    finally{bt.disabled=false; pintarSync();}
+  });
+  $('#hoja-ahora').addEventListener('click',async()=>{msg.textContent='Enviando'; await sincronizar(true); msg.textContent=errorHoja||'Al día.';});
+  $('#hoja-quitar').addEventListener('click',()=>{hoja=null; errorHoja=''; guardarHoja(); msg.textContent='Desconectado. Lo registrado sigue en este teléfono.'; pintarSync();});
+  /* El enlace de la hoja abre la página ya con los datos, pero conectar exige el toque: así un enlace ajeno no se
+     lleva el registro sin que se note. El código se quita de la barra de direcciones. */
+  function revisarEnlace(){
+    if(!leerEnlace(location.hash)) return;
+    if(!hoja){ta.value=location.hash; msg.textContent='Llegó un enlace de conexión. Si lo pediste tú en tu hoja, toca Conectar.';}
+    else msg.textContent='Este teléfono ya está conectado. Para cambiar de hoja, desconéctalo primero.';
+    abrir(true); history.replaceState(null,'',location.pathname+location.search);
+  }
+  revisarEnlace(); window.addEventListener('hashchange',revisarEnlace);
+  window.addEventListener('online',()=>sincronizar(true));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible') sincronizar(true); else if(pendientesDeEnviar().length) sincronizar(false);});
+})();
+
 pintarVideos();
 semanaActual=(semanaEnCurso()||WEEKS[WEEKS.length-1]).n;
-pintarTiraSemanas(); pintarSemana(semanaActual); pintarHoy();
+pintarTiraSemanas(); pintarSemana(semanaActual); pintarHoy(); pintarSync(); sincronizar(true);
 </script>
 </body>
 </html>

@@ -10,3 +10,7 @@ Plan de vacaciones (dos semanas con anillas y trote, pausa activa del ciclo): ht
 
 Cada página es un solo archivo HTML (`index.html`, `vacaciones.html`), sin dependencias. El registro de sesiones se guarda en el
 navegador de cada dispositivo; para pasarlo de uno a otro está Exportar o importar registro.
+
+El plan del ciclo registra por ejercicio la carga, las repeticiones y cuántas quedaban, y se puede
+conectar con una hoja de cálculo propia. Este repositorio no tiene registros, ni la dirección de ninguna
+hoja, ni claves: esas se ponen al conectar y quedan en el teléfono.
